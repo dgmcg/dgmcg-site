@@ -678,6 +678,118 @@
       .pg-ia-ul { margin: 4px 0 4px 18px; padding: 0; }
       .pg-ia-ul li { margin: 3px 0; }
   .sm-cal-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; display:inline-block; }
+
+  /* ==================== CADASTRO (cores oficiais da bandeira de Pernambuco) ==================== */
+  #view-cadastro { display:none; }
+  .cad { --pe-azul:#001E7F; --pe-azul-2:#0B2E9E; --pe-amarelo:#FEED1B; --pe-verde:#13923D; --pe-vermelho:#E01711; --pe-cinza:#5B6475; --pe-linha:#E3E7F0; --pe-fundo:#F5F7FB; color:#1C2333; }
+  .cad-faixa { background:var(--pe-azul); color:#fff; border-radius:12px 12px 0 0; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .cad-faixa h2 { margin:2px 0 0; font-size:22px; font-weight:700; color:#fff; }
+  .cad-sobre { font-size:12px; letter-spacing:.04em; text-transform:uppercase; opacity:.8; }
+  .cad-faixa-info { margin-top:6px; font-size:13px; opacity:.95; }
+  .cad-faixa-acoes { display:flex; gap:8px; flex-wrap:wrap; }
+  .cad-bandeira { display:flex; height:6px; margin-bottom:16px; border-radius:0 0 4px 4px; overflow:hidden; }
+  .cad-bandeira span:nth-child(1) { flex:1; background:var(--pe-amarelo); } .cad-bandeira span:nth-child(2) { flex:1; background:var(--pe-verde); } .cad-bandeira span:nth-child(3) { flex:.35; background:var(--pe-vermelho); }
+  .cad-voltar { background:none; border:0; color:#fff; opacity:.85; cursor:pointer; padding:0; font-size:13px; margin-bottom:4px; }
+  .cad-voltar:hover { opacity:1; text-decoration:underline; }
+  .cad-sigla-g { background:var(--pe-amarelo); color:var(--pe-azul); border-radius:6px; padding:1px 8px; font-size:18px; }
+  .cad-btn { background:var(--pe-azul); color:#fff; border:1px solid var(--pe-azul); border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; font-size:13px; }
+  .cad-btn:hover { background:var(--pe-azul-2); }
+  .cad-btn-amarelo { background:var(--pe-amarelo); color:var(--pe-azul); border-color:var(--pe-amarelo); } .cad-btn-amarelo:hover { background:#fff36a; }
+  .cad-btn-claro { background:#fff; color:var(--pe-azul); border-color:#C9D2E8; } .cad-btn-claro:hover { background:#EEF2FB; }
+  .cad-faixa .cad-btn-claro { background:transparent; color:#fff; border-color:rgba(255,255,255,.55); } .cad-faixa .cad-btn-claro:hover { background:rgba(255,255,255,.12); }
+  .cad-link { background:none; border:0; color:var(--pe-azul); cursor:pointer; font-weight:600; font-size:13px; padding:2px 4px; }
+  .cad-link:hover { text-decoration:underline; }
+  .cad-abas-topo { display:flex; gap:4px; margin-bottom:14px; border-bottom:2px solid var(--pe-linha); }
+  .cad-abas-topo button, .cad-abas button, .cad-subabas button { background:none; border:0; border-bottom:3px solid transparent; margin-bottom:-2px; padding:9px 14px; cursor:pointer; color:var(--pe-cinza); font-weight:600; font-size:13px; white-space:nowrap; }
+  .cad-abas-topo button.ativa, .cad-abas button.ativa { color:var(--pe-azul); border-bottom-color:var(--pe-amarelo); }
+  .cad-abas { display:flex; gap:2px; overflow-x:auto; border-bottom:2px solid var(--pe-linha); margin-bottom:0; }
+  .cad-abas small, .cad-subabas small, .cad-sec-cab small, .cad h4 small { background:var(--pe-fundo); color:var(--pe-cinza); border-radius:10px; padding:0 6px; font-size:11px; font-weight:600; }
+  .cad-subabas { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px; }
+  .cad-subabas button { border:1px solid var(--pe-linha); border-radius:16px; padding:5px 12px; margin:0; }
+  .cad-subabas button.ativa { background:var(--pe-azul); border-color:var(--pe-azul); color:#fff; } .cad-subabas button.ativa small { background:rgba(255,255,255,.2); color:#fff; }
+  .cad-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px; }
+  .cad-card { background:#fff; border:1px solid var(--pe-linha); border-left:4px solid var(--pe-azul); border-radius:10px; padding:10px 12px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:2px; }
+  .cad-card[disabled] { cursor:default; } .cad-card b { font-size:22px; color:var(--pe-azul); } .cad-card span { font-size:12px; color:var(--pe-cinza); }
+  .cad-card.ok { border-left-color:var(--pe-verde); } .cad-card.ok b { color:var(--pe-verde); }
+  .cad-card.aviso { border-left-color:#E0A800; } .cad-card.aviso b { color:#9A6B00; }
+  .cad-card.alerta { border-left-color:var(--pe-vermelho); } .cad-card.alerta b { color:var(--pe-vermelho); }
+  .cad-card.cinza { border-left-color:#98A1B3; } .cad-card.cinza b { color:var(--pe-cinza); }
+  .cad-card.sel { box-shadow:0 0 0 2px var(--pe-amarelo); }
+  .cad-filtros { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .cad-filtros input, .cad-filtros select { border:1px solid #C9D2E8; border-radius:8px; padding:7px 10px; font-size:13px; background:#fff; }
+  .cad-filtros input { flex:1; min-width:240px; }
+  .cad-chk { display:inline-flex; align-items:center; gap:5px; font-size:13px; color:#1C2333; cursor:pointer; white-space:nowrap; }
+  .cad input[type=checkbox] { width:auto; margin:0; flex:none; }
+  .cad-tabela-env { overflow-x:auto; border:1px solid var(--pe-linha); border-radius:10px; background:#fff; }
+  .cad-tabela { width:100%; border-collapse:collapse; font-size:13px; }
+  .cad-tabela th { background:var(--pe-fundo); color:var(--pe-azul); text-align:left; padding:9px 10px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid var(--pe-linha); }
+  .cad-tabela td { padding:9px 10px; border-bottom:1px solid var(--pe-linha); vertical-align:top; }
+  .cad-tabela tbody tr { cursor:pointer; } .cad-tabela tbody tr:hover td { background:#F7F9FE; }
+  .cad-tabela tr.inativa td { opacity:.6; }
+  .cad-tabela-simples tbody tr { cursor:default; } .cad-tabela-simples { border:1px solid var(--pe-linha); border-radius:8px; margin-bottom:12px; }
+  .cad-tabela td.num, .cad-tab-ed input.num { text-align:right; font-variant-numeric:tabular-nums; } .cad-tabela td.cen, .cad-tab-ed td.cen { text-align:center; }
+  td.neg, i.neg { color:var(--pe-vermelho); font-style:normal; } i.pos { color:var(--pe-verde); font-style:normal; }
+  .cad-sigla { color:var(--pe-azul); }
+  .cad-sub { font-size:12px; color:var(--pe-cinza); margin-top:2px; }
+  .cad-mod { display:inline-block; font-size:11px; border-radius:10px; padding:0 7px; background:#E8EDF9; color:var(--pe-azul); font-weight:600; vertical-align:middle; }
+  .cad-mod.em { background:#FFF7C2; color:#7A5B00; } .cad-mod.tac { background:#FDE2E1; color:#B0120D; }
+  .cad-vig { display:inline-block; font-size:12px; font-weight:600; border-radius:10px; padding:1px 8px; white-space:nowrap; }
+  .cad-vig.ok { background:#E3F4E9; color:#0C6B2C; } .cad-vig.a90 { background:#FFF7C2; color:#7A5B00; } .cad-vig.a60 { background:#FFE9B0; color:#7A4A00; }
+  .cad-vig.a30 { background:#FFD9C7; color:#9A2E00; } .cad-vig.venc { background:#FDE2E1; color:#B0120D; } .cad-vig.sem, .cad-vig.semfim { background:#EEF0F4; color:var(--pe-cinza); }
+  .cad-faixa .cad-vig { border:1px solid rgba(255,255,255,.25); }
+  .cad-barra { width:90px; height:7px; background:#EEF0F4; border-radius:4px; overflow:hidden; }
+  .cad-barra div { height:100%; } .b-ok { background:var(--pe-verde); } .b-med { background:#E0A800; } .b-baixo { background:var(--pe-vermelho); }
+  .cad-vazio { text-align:center; color:var(--pe-cinza); padding:26px !important; cursor:default; }
+  .cad-dica { font-size:12px; color:var(--pe-cinza); margin-top:8px; }
+  .cad-erro { background:#FDE2E1; color:#B0120D; border-radius:8px; padding:12px; }
+  .cad-anel { --p:0; width:74px; height:74px; border-radius:50%; background:conic-gradient(var(--pe-amarelo) calc(var(--p) * 1%), rgba(255,255,255,.18) 0); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }
+  .cad-anel::before { content:''; position:absolute; inset:7px; border-radius:50%; background:var(--pe-azul); }
+  .cad-anel b, .cad-anel span { position:relative; } .cad-anel b { font-size:17px; } .cad-anel span { font-size:10px; opacity:.85; }
+  .cad-pend { background:#FFFBE0; border:1px solid #F2DE5C; border-radius:8px; padding:8px 12px; margin-bottom:12px; font-size:13px; }
+  .cad-pend summary { cursor:pointer; font-weight:600; color:#7A5B00; } .cad-pend p { margin:6px 0 0; }
+  .cad-corpo { background:#fff; border:1px solid var(--pe-linha); border-top:0; border-radius:0 0 12px 12px; padding:18px 22px; }
+  .cad > .cad-corpo:nth-child(3) { border-top:1px solid var(--pe-linha); border-radius:12px; }
+  .cad-sec h3, .cad-edicao h3 { color:var(--pe-azul); font-size:16px; margin:16px 0 8px; } .cad-sec > h3:first-child, .cad-sec-cab h3 { margin-top:0; }
+  .cad h4 { color:var(--pe-azul); font-size:13px; text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--pe-linha); }
+  .cad-sec-cab { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; }
+  .cad-dl { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px 18px; margin:0 0 6px; }
+  .cad-dl > div.larg { grid-column:1 / -1; } .cad-dl dt { font-size:11px; color:var(--pe-cinza); text-transform:uppercase; letter-spacing:.03em; } .cad-dl dd { margin:1px 0 0; font-size:14px; }
+  .cad-vazio-c { color:#A0A7B6; font-style:italic; font-size:13px; }
+  .cad-obs { background:var(--pe-fundo); border-radius:8px; padding:10px 12px; white-space:pre-wrap; font-size:13px; }
+  .cad-fonte { font-size:11px; color:var(--pe-cinza); margin-top:12px; border-top:1px dashed var(--pe-linha); padding-top:6px; }
+  .cad-chip { display:inline-flex; align-items:center; gap:4px; background:#EEF2FB; color:var(--pe-azul); border:0; border-radius:14px; padding:3px 10px; margin:2px 4px 2px 0; font-size:12px; font-weight:600; cursor:pointer; }
+  .cad-x { background:none; border:0; color:var(--pe-vermelho); cursor:pointer; font-size:13px; padding:0 3px; }
+  .cad-form { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px 14px; }
+  .cad-campo { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--pe-cinza); } .cad-campo.larg { grid-column:1 / -1; }
+  .cad-campo > span small { color:#98A1B3; font-weight:400; }
+  .cad-campo input, .cad-campo select, .cad-campo textarea, .cad-tab-ed input { border:1px solid #C9D2E8; border-radius:7px; padding:7px 9px; font-size:13px; color:#1C2333; background:#fff; font-family:inherit; width:100%; box-sizing:border-box; }
+  .cad-campo input:focus, .cad-campo select:focus, .cad-campo textarea:focus, .cad-tab-ed input:focus { outline:2px solid var(--pe-amarelo); border-color:var(--pe-azul); }
+  .cad-err { color:var(--pe-vermelho); font-style:normal; font-size:11px; min-height:0; }
+  .cad-checks { display:flex; flex-wrap:wrap; gap:6px 16px; padding-top:3px; }
+  .cad-edicao { border-left:4px solid var(--pe-amarelo); padding-left:14px; }
+  .cad-aviso { background:#EEF2FB; border-left:4px solid var(--pe-azul); border-radius:6px; padding:8px 12px; font-size:13px; margin-bottom:10px; }
+  .cad-rod { display:flex; gap:8px; justify-content:flex-end; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--pe-linha); }
+  .cad-st { margin-right:auto; font-size:13px; color:var(--pe-cinza); }
+  .cad-tab-ed { width:100%; border-collapse:collapse; font-size:13px; margin:6px 0; } .cad-tab-ed th { text-align:left; font-size:11px; color:var(--pe-cinza); padding:4px; text-transform:uppercase; }
+  .cad-tab-ed td { padding:3px 4px; } .cad-tab-ed td input[type=checkbox] { width:auto; }
+  .cad-contrato-card { border:1px solid var(--pe-linha); border-radius:10px; padding:14px 16px; margin-bottom:12px; background:#FCFDFF; }
+  .cad-kpis { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+  .cad-kpi { background:var(--pe-fundo); border-radius:10px; padding:10px 14px; min-width:150px; display:flex; flex-direction:column; }
+  .cad-kpi span { font-size:12px; color:var(--pe-cinza); } .cad-kpi b { font-size:24px; color:var(--pe-azul); } .cad-kpi small { font-size:11px; color:var(--pe-cinza); }
+  .cad-kpi.pequeno { min-width:130px; max-width:200px; } .cad-kpi.pequeno b { font-size:18px; } .cad-kpi.destaque { background:var(--pe-azul); } .cad-kpi.destaque span, .cad-kpi.destaque small, .cad-kpi.destaque b { color:#fff; }
+  .cad-sim { color:var(--pe-verde); font-weight:700; }
+  .cad-val { font-size:12px; } .cad-val.v-ok { color:#0C6B2C; } .cad-val.v-med { color:#7A5B00; } .cad-val.v-ruim { color:#B0120D; }
+  .cad-hist { list-style:none; padding:0; margin:0; border-left:2px solid var(--pe-linha); }
+  .cad-hist > li { position:relative; padding:4px 0 12px 16px; font-size:13px; }
+  .cad-hist > li::before { content:''; position:absolute; left:-6px; top:8px; width:10px; height:10px; border-radius:50%; background:var(--pe-amarelo); border:2px solid var(--pe-azul); }
+  .cad-hist-cab span { color:var(--pe-cinza); font-size:12px; margin-left:6px; } .cad-hist ul { margin:4px 0 0; padding-left:18px; color:#333; } .cad-hist s { color:#A0A7B6; }
+  .cad-oss-grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:12px; }
+  .cad-oss-card { background:#fff; border:1px solid var(--pe-linha); border-top:4px solid var(--pe-azul); border-radius:10px; padding:12px 14px; font-size:13px; text-align:left; }
+  .cad-oss-card.inativa { opacity:.6; } .cad-oss-cab { display:flex; justify-content:space-between; align-items:center; } .cad-oss-cab b { color:var(--pe-azul); font-size:16px; }
+  .cad-oss-un { margin-top:8px; } .cad-falta { margin-top:8px; font-size:12px; color:#9A6B00; }
+  .cad-oss-nova { border:2px dashed #C9D2E8; color:var(--pe-azul); font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; min-height:120px; font-size:14px; }
+  .cad-toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--pe-verde, #13923D); color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; z-index:9999; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+  @media (max-width: 700px) { .cad-faixa { padding:14px; } .cad-corpo { padding:14px; } .cad-filtros input { min-width:100%; } }
 </style>
 </head>
 <body>
@@ -706,6 +818,7 @@
     <div class="user-box">
       <span id="user-nome"></span> <span id="perfil-selo" class="perfil-selo" hidden></span>
       <button onclick="botaoTarefasSite()" title="Lista de tarefas">📋 Tarefas<span id="tar-topo-badge" class="tar-topo-badge" hidden></span></button>
+      <button onclick="abrirCadastroSite('#cadastro')" title="Ficha das unidades, OSS e contratos de gestão">🏥 Unidades</button>
       <button onclick="abrirConfigIA()" title="Configuração de IA">🤖 IA</button>
       <button onclick="abrirTrocarSenhaSite()" title="Alterar minha senha">🔑 Senha</button>
       <button id="btn-config" onclick="mostrarConfig()" style="display:none;">⚙ Configurações</button>
@@ -726,6 +839,8 @@
       <button class="btn btn-secondary btn-sm voltar-btn" onclick="voltarLista()">&larr; Voltar</button>
       <div id="detalhe-conteudo"></div>
     </div>
+
+    <div id="view-cadastro"><div id="cadastro-conteudo"></div></div>
 
     <div id="view-config">
       <button class="btn btn-secondary btn-sm voltar-btn" onclick="voltarLista()">&larr; Voltar</button>
@@ -875,6 +990,8 @@
 
     carregarProcessos();
     carregarPendentes();
+    // link direto para a ficha (#cadastro ou #cadastro/<id>), ex.: aberto em outra aba
+    if (/^#cadastro/.test(location.hash)) abrirCadastroSite(location.hash);
   }
 
   // ==================== NOTAS PENDENTES (banner no topo do dashboard) ====================
@@ -4050,6 +4167,8 @@ Regras obrigatórias:
     pararAtualizacaoVivoSite();
     processoAtualSei = sei;
     document.getElementById('view-lista').style.display = 'none';
+    document.getElementById('view-cadastro').style.display = 'none';
+    sairRotaCadSite();
     document.getElementById('view-detalhe').style.display = 'block';
     document.getElementById('detalhe-conteudo').innerHTML = '<div class="text-muted"><span class="spinner"></span> Carregando...</div>';
 
@@ -4070,6 +4189,8 @@ Regras obrigatórias:
   function voltarLista() {
     document.getElementById('view-detalhe').style.display = 'none';
     document.getElementById('view-config').style.display = 'none';
+    document.getElementById('view-cadastro').style.display = 'none';
+    sairRotaCadSite();
     document.getElementById('view-lista').style.display = 'block';
     carregarProcessos();
     carregarPendentes();
@@ -5209,6 +5330,8 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
     pararAtualizacaoVivoSite();
     document.getElementById('view-lista').style.display = 'none';
     document.getElementById('view-detalhe').style.display = 'none';
+    document.getElementById('view-cadastro').style.display = 'none';
+    sairRotaCadSite();
     document.getElementById('view-config').style.display = 'block';
     await carregarConfig();
   }
@@ -5273,11 +5396,15 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
 
       <div class="config-secao">
         <h3>Unidades / OSS</h3>
+        <div style="background:#EEF2FB;border-left:4px solid #001E7F;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:10px;">
+          Os dados completos de cada unidade (OSS, contrato de gestão, perfil, leitos e serviços) ficam na <b>ficha da unidade</b>.
+          <button class="btn btn-sm" style="margin-left:6px" onclick="abrirCadastroSite('#cadastro')">🏥 Abrir cadastro de unidades</button>
+          <div style="color:#5B6475;margin-top:4px">Abaixo estão os nomes usados nos processos. As marcadas com “ficha” já puxam OSS e contrato do cadastro.</div></div>
         <div class="config-lista" id="cfg-lista-unidades">
           ${unidades.length ? unidades.map(u => `
             <div class="config-item">
               <div class="item-info"><b>${u.valor}</b>${u.associado ? `<small>${u.associado}</small>` : ''}${u.contrato_gestao ? `<small>CG nº ${escHtmlSite(u.contrato_gestao)}${u.oss_nome ? ' — ' + escHtmlSite(u.oss_nome) : ''}</small>` : '<small style="color:#b45309;">sem nº do contrato de gestão</small>'}</div>
-              <div style="display:flex;gap:4px;"><button onclick="editarContratoUnidade('${u.id}')" title="Contrato de gestão e razão social da OSS (usados nos despachos)">✎</button>
+              <div style="display:flex;gap:4px;">${u.cad_unidade_id ? `<button onclick="abrirCadastroSite('#cadastro/${u.cad_unidade_id}')" title="Abrir a ficha completa desta unidade">📋 ficha</button>` : ''}<button onclick="editarContratoUnidade('${u.id}')" title="Contrato de gestão e razão social da OSS (usados nos despachos)">✎</button>
               <button onclick="removerDadoFixo('${u.id}')" title="Remover">✕</button></div>
             </div>`).join('') : '<div class="text-muted" style="padding:8px 0;">Nenhuma unidade cadastrada.</div>'}
         </div>
@@ -6417,6 +6544,638 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
   document.getElementById('login-senha').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') fazerLogin();
   });
+
+  // ==================== CADASTRO ÚNICO: UNIDADES, OSS E CONTRATOS DE GESTÃO ====================
+  // Lista com filtros, completude e alertas de vigência; ficha da unidade em abas (Unidade · OSS ·
+  // Contrato atual · Contratos anteriores · Perfil assistencial · Leitos e capacidade · Serviços ·
+  // Histórico). Cada seção é editada e salva sozinha. Só administradores editam.
+  // Endereço próprio: #cadastro (lista) e #cadastro/<id> (ficha) — dá para abrir em outra aba.
+  const CADS = { dados: null, filtro: { busca: '', oss: '', tipo: '', macro: '', alerta: '', incompletas: false, inativas: false }, ficha: null, aba: 'unidade', editando: null, bloco: 'Especialidade', catalogo: null, visao: 'unidades' };
+  const escC = (t) => escHtmlSite(t == null ? '' : t);
+  const ROMANOS_MACRO = ['I', 'II', 'III', 'IV', 'Itinerante'];
+  const ROMANOS_REGIAO = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'Itinerante'];
+  const MODALIDADES_CAD = [['ordinario', 'Ordinário'], ['emergencial', 'Emergencial'], ['tac', 'TAC']];
+  const nomeModCad = (m) => ({ ordinario: 'ordinário', regular: 'ordinário', emergencial: 'emergencial', tac: 'TAC' })[m] || (m || 'sem modalidade');
+  const selModCad = (m) => `<span class="cad-mod ${m === 'emergencial' ? 'em' : m === 'tac' ? 'tac' : ''}">${escC(nomeModCad(m))}</span>`;
+  const CAPACIDADE_CAD = [['consultorios_ambulatoriais', 'Consultórios médicos ambulatoriais'], ['consultorios_multiprofissionais', 'Consultórios multiprofissionais (não médicos)'],
+    ['consultorios_urgencia', 'Consultórios médicos da urgência'], ['salas_acolhimento', 'Salas de acolhimento e classificação de risco'], ['salas_cirurgicas', 'Salas cirúrgicas'],
+    ['salas_parto', 'Salas de parto (PPP e convencionais)'], ['salas_procedimentos', 'Salas de procedimentos / pequenas cirurgias'], ['maquinas_hemodialise', 'Máquinas de hemodiálise'],
+    ['poltronas_quimioterapia', 'Poltronas de quimioterapia'], ['unidades_moveis', 'Unidades móveis assistenciais (carretas / veículos)'], ['pacientes_acima_capacidade', 'Pacientes acima da capacidade (média diária)']];
+  const PROFISSIONAIS_CAD = [['medicos_pj', 'Médicos – PJ'], ['medicos_clt', 'Médicos – CLT'], ['medicos_cooperativa', 'Médicos – cooperativa'], ['medicos_pf', 'Médicos – pessoa física'],
+    ['demais_clt', 'Demais profissionais – CLT'], ['demais_outros', 'Demais profissionais – outros vínculos']];
+  const PERFIL_OPC_CAD = {
+    abrangencia: ['Regional (uma região de saúde)', 'Regional ampliada (mais de uma região de saúde)', 'Macrorregional', 'Estadual', 'Estadual e interestadual'],
+    complexidade: ['Média complexidade', 'Média e alta complexidade', 'Alta complexidade'],
+    perfil_assistencial: ['Geral', 'Especializado'],
+    area_especializacao: ['Não se aplica (unidade de perfil geral)', 'Atenção ambulatorial especializada', 'Materno-infantil', 'Saúde da mulher', 'Urgência e emergência (pronto atendimento)'],
+    atividade_ensino: ['Não', 'Sim – somente estágios (graduação ou nível técnico)', 'Sim – somente residência médica', 'Sim – residência médica e residência multiprofissional'],
+    funcionamento: ['Todos os dias, inclusive fins de semana e feriados – 24 horas', 'Segunda a sexta-feira – 07:00 às 17:00', 'Segunda a sexta-feira – 08:00 às 17:00', 'Segunda a sábado – 08:00 às 17:00'],
+    porta_urgencia: ['Sim', 'Não'],
+    classificacao_risco: ['Protocolo de Manchester', 'Protocolo institucional ou estadual', 'Não se aplica (unidade sem urgência)'],
+    acreditacao: ['Não possui', 'Em processo de acreditação'],
+    prontuario_eletronico: ['Sim – em todos os setores', 'Sim – em parte dos setores', 'Não'],
+    sistema_gestao: ['MV (Soul MV)', 'Pixeon', 'Outro sistema'],
+    porte_levantamento: ['Hospital – pequeno porte (até 50 leitos)', 'Hospital – médio porte (51 a 150 leitos)', 'Hospital – grande porte (151 a 500 leitos)', 'UPA 24h – Porte I', 'UPA 24h – Porte II', 'UPA 24h – Porte III', 'UPAE – Porte I', 'UPAE – Porte II', 'Serviço itinerante – sem classificação de porte'],
+  };
+  const PUBLICOS_CAD = ['Adulto', 'Idoso', 'Criança e adolescente', 'Recém-nascido', 'Gestante e puérpera'];
+  const FUNC_ITENS = ['24 horas – todos os dias', 'Diurno – segunda a sexta', 'Diurno – segunda a sábado', 'Diurno – todos os dias', 'Conforme agenda (itinerante)'];
+  const BLOCOS_CAD = [
+    { b: 'Especialidade', rot: 'Especialidades', cols: ['Ambulatório', 'Internação', 'Urgência (plantão)', 'Urgência (sobreaviso)'], sim: true,
+      grupos: ['Clínicas e diagnósticas', 'Cirúrgicas', 'Áreas de atuação pediátricas e neonatais', 'Demais áreas de atuação', 'Não médicas'] },
+    { b: 'Modalidade', rot: 'Modalidades', cols: ['Demanda', 'Funcionamento'], opc: [['Espontânea', 'Regulada', 'Espontânea e regulada'], FUNC_ITENS] },
+    { b: 'Linha de urgência', rot: 'Urgência', cols: ['Demanda', 'Cobertura do especialista'], opc: [['Espontânea', 'Regulada', 'Espontânea e regulada'],
+      ['Plantão presencial 24 horas', 'Plantão presencial em parte do dia', 'Sobreaviso (especialista acionado quando necessário)', 'Atendimento inicial e transferência']] },
+    { b: 'SADT', rot: 'SADT', cols: ['Execução', 'Atendimento', 'Funcionamento'], opc: [['Própria – equipe e equipamento da OSS na unidade', 'Terceirizada – realizada dentro da unidade', 'Terceirizada – realizada fora da unidade'],
+      ['Somente pacientes da unidade', 'Pacientes da unidade e externos regulados'], FUNC_ITENS] },
+    { b: 'Governança', rot: 'Governança', cols: ['Situação', 'Complemento informado'], opc: [['Implantado(a) e atuante', 'Em implantação', 'Não possui', 'Não se aplica ao perfil da unidade'], ['Sim', 'Não']] },
+    { b: 'Protocolo', rot: 'Protocolos', cols: ['Situação'], opc: [['Implantado e monitorado por indicadores', 'Implantado, sem monitoramento', 'Não implantado', 'Não se aplica ao perfil da unidade']] },
+    { b: 'Habilitação', rot: 'Habilitações', cols: ['Situação'], opc: [['Habilitada pelo Ministério da Saúde', 'Referência estadual pactuada, sem habilitação MS', 'Em processo de habilitação']] },
+  ];
+  const ROTULOS_CAD = {
+    nome: 'Nome', sigla: 'Sigla', codigo: 'Código', tipo: 'Tipo', subtipo: 'Subtipo', cnes: 'CNES', cnpj: 'CNPJ', macrorregiao: 'Macrorregião', regiao_saude: 'Região de saúde',
+    municipio: 'Município', endereco: 'Endereço', cep: 'CEP', porte: 'Porte', leitos: 'Leitos (CNES)', observacoes: 'Observações', ativo: 'Ativa', abrangencia: 'Abrangência',
+    regioes_atendidas: 'Regiões de saúde atendidas', porte_levantamento: 'Porte (como informado)', complexidade: 'Complexidade', perfil_assistencial: 'Perfil',
+    area_especializacao: 'Área de especialização', atividade_ensino: 'Atividade de ensino', publico_atendido: 'Público atendido', funcionamento: 'Funcionamento',
+    porta_urgencia: 'Porta de urgência', classificacao_risco: 'Classificação de risco', acreditacao: 'Acreditação', prontuario_eletronico: 'Prontuário eletrônico',
+    sistema_gestao: 'Sistema de gestão', inicio_gestao_oss: 'Início da gestão pela OSS', data_inauguracao: 'Inauguração', telefone: 'Telefone', email: 'E-mail',
+    diretor_geral: 'Diretor(a) geral', diretor_tecnico: 'Diretor(a) técnico(a)', diretor_administrativo: 'Diretor(a) administrativo(a)', capacidade: 'Capacidade instalada',
+    profissionais: 'Profissionais', perfil_posicao: 'Posição do perfil', perfil_fonte: 'Fonte do perfil', site: 'Site', representante: 'Representante legal',
+    representante_cargo: 'Cargo do representante', qualificacao: 'Ato de qualificação como OS', qualificacao_data: 'Data da qualificação', qualificacao_validade: 'Validade da qualificação',
+    uf: 'UF', oss_id: 'OSS', numero: 'Número', modalidade: 'Modalidade', situacao: 'Situação', inicio: 'Início da vigência', fim: 'Fim da vigência',
+    vigencia_2anos: 'Marco de 2 anos de vigência', previsao_novo_processo: 'Previsão de novo processo', valor_mensal: 'Valor mensal da contratação', valor_repasse_atual: 'Valor atual do repasse',
+    processo_sei: 'Processo SEI', objeto: 'Objeto', data_assinatura: 'Assinatura', publicacao_doe: 'Publicação no DOE', prazo_meses: 'Prazo (meses)', valor_global: 'Valor global',
+    valor_custeio_mensal: 'Custeio mensal', valor_investimento: 'Investimento', parte_fixa_pct: 'Parte fixa (%)', parte_variavel_pct: 'Parte variável (%)', dotacao: 'Dotação / fonte',
+    gestor_contrato: 'Gestor(a) do contrato', fiscal_contrato: 'Fiscal do contrato', comissao_acompanhamento: 'Comissão de acompanhamento', atual: 'Contrato atual',
+    grupo: 'Grupo', item: 'Item', previstos: 'Previstos', funcionamento_leitos: 'Em funcionamento', agrupamento: 'Agrupamento', classe: 'Classe',
+  };
+  const TABELAS_CAD = { cad_unidades: 'Unidade', cad_oss: 'OSS', cad_contratos: 'Contrato', cad_unidade_leitos: 'Leitos', cad_unidade_itens: 'Serviços' };
+
+  // ---------- formatação ----------
+  const moedaC = (v) => (v == null || v === '' ? '' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
+  const dataC = (v) => { if (!v) return ''; const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : String(v); };
+  const numBR = (t) => { const s = String(t == null ? '' : t).trim(); if (!s) return null; const n = Number(s.replace(/\s|R\$/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return Number.isFinite(n) ? n : NaN; };
+  const dataISO = (t) => { const s = String(t || '').trim(); if (!s) return null; let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`; m = s.match(/^\d{4}-\d{2}-\d{2}$/); return m ? s : NaN; };
+  const cnpjOk = (c) => { const d = String(c || '').replace(/\D/g, ''); if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
+    const calc = (n) => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += Number(d[i]) * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return calc(12) === Number(d[12]) && calc(13) === Number(d[13]); };
+  const fmtCnpj = (c) => { const d = String(c || '').replace(/\D/g, ''); return d.length === 14 ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : c; };
+
+  // ---------- completude (o que é esperado de cada unidade) ----------
+  function completudeCad(u) {
+    const c = u.contrato || {}, oss = (CADS.dados.oss || []).find((o) => o.id === c.oss_id) || {};
+    const temLeitos = ['hospital', 'maternidade'].includes(u.tipo);
+    const itens = [
+      ['Unidade', 'Sigla', u.sigla], ['Unidade', 'CNES', u.cnes], ['Unidade', 'CNPJ', u.cnpj], ['Unidade', 'Município', u.municipio], ['Unidade', 'Endereço', u.endereco],
+      ['Unidade', 'Macrorregião', u.macrorregiao], ['Unidade', 'Região de saúde', u.regiao_saude], ['Unidade', 'Porte', u.porte],
+      ['Unidade', 'Telefone', u.telefone], ['Unidade', 'E-mail', u.email], ['Unidade', 'Diretor(a) geral', u.diretor_geral],
+      ['Perfil', 'Complexidade', u.complexidade], ['Perfil', 'Perfil assistencial', u.perfil_assistencial], ['Perfil', 'Público atendido', u.publico_atendido], ['Perfil', 'Funcionamento', u.funcionamento],
+      ['Contrato', 'Contrato atual', u.contrato], ['Contrato', 'Nº do contrato', c.numero], ['Contrato', 'Modalidade', c.modalidade], ['Contrato', 'Início da vigência', c.inicio], ['Contrato', 'Fim da vigência', c.fim],
+      ['Contrato', 'Processo SEI', c.processo_sei], ['Contrato', 'Valor mensal', c.valor_mensal], ['Contrato', 'Valor global', c.valor_global], ['Contrato', 'Objeto', c.objeto],
+      ['OSS', 'CNPJ da OSS', oss.cnpj], ['OSS', 'Representante legal', oss.representante], ['OSS', 'Ato de qualificação', oss.qualificacao],
+      ['Perfil', 'Serviços (especialidades, SADT…)', u.n_itens],
+    ];
+    if (temLeitos) itens.push(['Leitos', 'Leitos por tipo', u.n_leitos], ['Unidade', 'Leitos (CNES)', u.leitos]);
+    const falta = itens.filter((x) => x[2] == null || x[2] === '' || x[2] === 0 || x[2] === false);
+    return { pct: Math.round(((itens.length - falta.length) / itens.length) * 100), falta };
+  }
+  const alertaVigCad = (u) => {
+    const v = u.vw || {};
+    if (!u.contrato) return { cls: 'sem', txt: 'Sem contrato' };
+    if (v.alerta_vigencia === 'vencido') return { cls: 'venc', txt: `Vencido há ${Math.abs(v.dias_para_fim)} dia(s)` };
+    if (['30', '60', '90'].includes(v.alerta_vigencia)) return { cls: 'a' + v.alerta_vigencia, txt: `Vence em ${v.dias_para_fim} dia(s)` };
+    if (!u.contrato.fim) return { cls: 'semfim', txt: 'Sem data de fim' };
+    return { cls: 'ok', txt: 'Vigente' };
+  };
+
+  // ---------- navegação ----------
+  function mostrarViewCad() {
+    pararAtualizacaoVivoSite();
+    ['view-lista', 'view-detalhe', 'view-config'].forEach((id) => { document.getElementById(id).style.display = 'none'; });
+    document.getElementById('view-cadastro').style.display = 'block';
+  }
+  async function abrirCadastroSite(rota) {
+    rota = rota || '#cadastro';
+    if (location.hash !== rota) history.pushState(null, '', rota);
+    mostrarViewCad();
+    const id = (rota.match(/^#cadastro\/(.+)$/) || [])[1];
+    if (!CADS.dados) await carregarCadSite();
+    if (!CADS.dados) return;
+    if (id === 'nova') return novaUnidadeCad();
+    if (id === 'oss') { CADS.visao = 'oss'; return renderListaCad(); }
+    if (id) return abrirFichaCad(id);
+    CADS.visao = 'unidades';
+    renderListaCad();
+  }
+  window.addEventListener('popstate', () => { if (/^#cadastro/.test(location.hash)) abrirCadastroSite(location.hash); else if (document.getElementById('view-cadastro').style.display === 'block') voltarLista(); });
+  async function carregarCadSite() {
+    const el = document.getElementById('cadastro-conteudo');
+    el.innerHTML = '<div class="text-muted"><span class="spinner"></span> Carregando o cadastro…</div>';
+    const r = await api('cadastro/lista');
+    if (!r.ok) { el.innerHTML = `<div class="cad-erro">${escC(r.erro || 'Não consegui carregar o cadastro.')}</div>`; CADS.dados = null; return; }
+    CADS.dados = r;
+  }
+
+  // ==================== LISTA ====================
+  function renderListaCad() {
+    const d = CADS.dados, f = CADS.filtro, el = document.getElementById('cadastro-conteudo');
+    const ossDe = (u) => (u.vw && u.vw.oss_sigla) || '';
+    const base = d.unidades.filter((u) => f.inativas || u.ativo);
+    const comp = new Map(base.map((u) => [u.id, completudeCad(u)]));
+    const al = new Map(base.map((u) => [u.id, alertaVigCad(u)]));
+    const qb = (f.busca || '').toLowerCase();
+    const vis = base.filter((u) => (!qb || `${u.sigla} ${u.nome} ${u.municipio} ${ossDe(u)} ${u.contrato?.numero || ''} ${u.cnes || ''}`.toLowerCase().includes(qb))
+      && (!f.oss || ossDe(u) === f.oss) && (!f.tipo || u.tipo === f.tipo) && (!f.macro || u.macrorregiao === f.macro)
+      && (!f.alerta || (f.alerta === 'atencao' ? ['venc', 'a30', 'a60', 'a90', 'sem'].includes(al.get(u.id).cls) : al.get(u.id).cls === f.alerta))
+      && (!f.mod || (u.contrato && (u.contrato.modalidade === 'regular' ? 'ordinario' : u.contrato.modalidade) === f.mod))
+      && (!f.incompletas || comp.get(u.id).pct < 100));
+    const conta = (cls) => base.filter((u) => cls.includes(al.get(u.id).cls)).length;
+    const media = base.length ? Math.round(base.reduce((s, u) => s + comp.get(u.id).pct, 0) / base.length) : 0;
+    const ossLista = [...new Set(base.map(ossDe).filter(Boolean))].sort();
+    const cards = [
+      ['Unidades', base.length, '', ''], ['Contratos vigentes', conta(['ok', 'a30', 'a60', 'a90', 'semfim']), 'ok', 'ok'],
+      ['Vencem em até 90 dias', conta(['a30', 'a60', 'a90']), 'aviso', 'a90'], ['Vencidos', conta(['venc']), 'alerta', 'venc'], ['Sem contrato', conta(['sem']), 'cinza', 'sem'],
+      ['Cadastro completo (média)', media + '%', '', ''],
+    ];
+    el.innerHTML = `
+      <div class="cad">
+        <div class="cad-faixa"><div><div class="cad-sobre">Cadastro único · DGMCG/SECI/SES-PE</div><h2>Unidades, OSS e contratos de gestão</h2></div>
+          <div class="cad-faixa-acoes">${d.pode_editar ? `<button class="cad-btn cad-btn-amarelo" onclick="novaUnidadeCad()">+ Nova unidade</button>` : ''}<button class="cad-btn cad-btn-claro" onclick="exportarCad()">⬇ Exportar planilha</button></div></div>
+        <div class="cad-bandeira"><span></span><span></span><span></span></div>
+        <div class="cad-abas-topo"><button class="${CADS.visao === 'unidades' ? 'ativa' : ''}" onclick="CADS.visao='unidades';history.replaceState(null,'','#cadastro');renderListaCad()">🏥 Unidades</button><button class="${CADS.visao === 'oss' ? 'ativa' : ''}" onclick="CADS.visao='oss';history.replaceState(null,'','#cadastro/oss');renderListaCad()">🏛 OSS</button></div>
+        ${CADS.visao === 'oss' ? htmlListaOssCad() : `
+        <div class="cad-cards">${cards.map(([t, v, cls, filtro]) => `<button class="cad-card ${cls} ${filtro && f.alerta === filtro ? 'sel' : ''}" ${filtro ? `onclick="CADS.filtro.alerta = CADS.filtro.alerta === '${filtro}' ? '' : '${filtro}'; renderListaCad()"` : 'disabled'}><b>${v}</b><span>${t}</span></button>`).join('')}</div>
+        <div class="cad-filtros">
+          <input id="cad-busca" placeholder="🔎 Sigla, nome, município, OSS, contrato ou CNES" value="${escC(f.busca)}" oninput="CADS.filtro.busca=this.value; renderListaCadManter('cad-busca')">
+          <select onchange="CADS.filtro.oss=this.value; renderListaCad()"><option value="">Todas as OSS</option>${ossLista.map((o) => `<option ${o === f.oss ? 'selected' : ''}>${escC(o)}</option>`).join('')}</select>
+          <select onchange="CADS.filtro.tipo=this.value; renderListaCad()"><option value="">Todos os tipos</option>${d.tipos.map((t) => `<option value="${t.codigo}" ${t.codigo === f.tipo ? 'selected' : ''}>${escC(t.nome)}</option>`).join('')}</select>
+          <select onchange="CADS.filtro.macro=this.value; renderListaCad()"><option value="">Todas as macrorregiões</option>${ROMANOS_MACRO.map((m) => `<option ${m === f.macro ? 'selected' : ''}>${m}</option>`).join('')}</select>
+          <select onchange="CADS.filtro.alerta=this.value; renderListaCad()"><option value="">Qualquer situação</option>
+            ${[['atencao', 'Precisa de atenção'], ['venc', 'Vencidos'], ['a30', 'Vencem em 30 dias'], ['a60', 'Vencem em 60 dias'], ['a90', 'Vencem em 90 dias'], ['sem', 'Sem contrato'], ['semfim', 'Sem data de fim'], ['ok', 'Vigentes']].map(([v, t]) => `<option value="${v}" ${v === f.alerta ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <select onchange="CADS.filtro.mod=this.value; renderListaCad()"><option value="">Qualquer modalidade</option>${MODALIDADES_CAD.map(([v, t]) => `<option value="${v}" ${v === f.mod ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <label class="cad-chk"><input type="checkbox" ${f.incompletas ? 'checked' : ''} onchange="CADS.filtro.incompletas=this.checked; renderListaCad()"> só incompletas</label>
+          <label class="cad-chk"><input type="checkbox" ${f.inativas ? 'checked' : ''} onchange="CADS.filtro.inativas=this.checked; renderListaCad()"> mostrar inativas</label>
+        </div>
+        <div class="cad-tabela-env"><table class="cad-tabela">
+          <thead><tr><th>Unidade</th><th>OSS</th><th>Contrato de gestão</th><th>Vigência</th><th>Cadastro</th></tr></thead>
+          <tbody>${vis.map((u) => { const c = u.contrato, a = al.get(u.id), cp = comp.get(u.id);
+            return `<tr onclick="abrirCadastroSite('#cadastro/${u.id}')" class="${u.ativo ? '' : 'inativa'}">
+              <td><b class="cad-sigla">${escC(u.sigla || '—')}</b> ${escC(u.nome)}<div class="cad-sub">${escC((d.tipos.find((t) => t.codigo === u.tipo) || {}).nome || u.tipo)}${u.municipio ? ' · ' + escC(u.municipio) : ''}${u.macrorregiao ? ' · Macro ' + escC(u.macrorregiao) : ''}${u.ativo ? '' : ' · <b>inativa</b>'}</div></td>
+              <td>${escC(ossDe(u) || '—')}</td>
+              <td>${c ? `${escC(c.numero)} ${selModCad(c.modalidade)}${c.valor_mensal ? `<div class="cad-sub">${moedaC(c.valor_mensal)}/mês</div>` : ''}` : '<span class="cad-sub">—</span>'}</td>
+              <td><span class="cad-vig ${a.cls}">${escC(a.txt)}</span>${c && c.fim ? `<div class="cad-sub">até ${dataC(c.fim)}</div>` : ''}</td>
+              <td><div class="cad-barra" title="${cp.falta.length ? 'Falta: ' + escC(cp.falta.map((x) => x[1]).join(', ')) : 'Completo'}"><div style="width:${cp.pct}%" class="${cp.pct >= 90 ? 'b-ok' : cp.pct >= 60 ? 'b-med' : 'b-baixo'}"></div></div><div class="cad-sub">${cp.pct}%</div></td></tr>`; }).join('') || '<tr><td colspan="5" class="cad-vazio">Nenhuma unidade com esses filtros.</td></tr>'}</tbody></table></div>
+        <div class="cad-dica">${vis.length} de ${base.length} unidade(s). Clique numa linha para abrir a ficha completa. ${d.pode_editar ? '' : 'Somente administradores editam o cadastro.'}</div>`}
+      </div>`;
+  }
+  function renderListaCadManter(idFoco) {
+    const el = document.getElementById(idFoco), pos = el ? el.selectionStart : null;
+    renderListaCad();
+    const novo = document.getElementById(idFoco);
+    if (novo) { novo.focus(); if (pos != null) novo.setSelectionRange(pos, pos); }
+  }
+  function htmlListaOssCad() {
+    const d = CADS.dados;
+    const unidadesDe = (o) => d.unidades.filter((u) => u.contrato && u.contrato.oss_id === o.id && u.ativo);
+    return `<div class="cad-oss-grade">${d.oss.map((o) => { const us = unidadesDe(o); const falta = ['cnpj', 'representante', 'qualificacao', 'telefone', 'email'].filter((k) => !o[k]);
+      return `<div class="cad-oss-card ${o.ativo ? '' : 'inativa'}"><div class="cad-oss-cab"><b>${escC(o.sigla)}</b>${o.ativo ? '' : ' <span class="cad-mod">inativa</span>'}${d.pode_editar ? `<button class="cad-link" onclick="editarOssCad('${o.id}')">✎ editar</button>` : ''}</div>
+        <div>${escC(o.nome)}</div><div class="cad-sub">${o.cnpj ? 'CNPJ ' + escC(fmtCnpj(o.cnpj)) : 'sem CNPJ'}${o.municipio ? ' · ' + escC(o.municipio) + (o.uf ? '/' + escC(o.uf) : '') : ''}</div>
+        ${o.representante ? `<div class="cad-sub">Representante: ${escC(o.representante)}${o.representante_cargo ? ' (' + escC(o.representante_cargo) + ')' : ''}</div>` : ''}
+        ${o.qualificacao ? `<div class="cad-sub">Qualificação: ${escC(o.qualificacao)}${o.qualificacao_validade ? ' · válida até ' + dataC(o.qualificacao_validade) : ''}</div>` : ''}
+        <div class="cad-oss-un">${us.length ? us.map((u) => `<button class="cad-chip" onclick="abrirCadastroSite('#cadastro/${u.id}')">${escC(u.sigla || u.nome)}</button>`).join('') : '<span class="cad-sub">nenhuma unidade com contrato atual</span>'}</div>
+        ${falta.length ? `<div class="cad-falta">Falta: ${falta.map((k) => ROTULOS_CAD[k] || k).join(', ')}</div>` : ''}</div>`; }).join('')}
+      ${d.pode_editar ? '<button class="cad-oss-card cad-oss-nova" onclick="editarOssCad(null)">+ Nova OSS</button>' : ''}</div>`;
+  }
+
+  function exportarCad() {
+    const d = CADS.dados;
+    const cols = [['Código', (u) => u.codigo], ['Sigla', (u) => u.sigla], ['Unidade', (u) => u.nome], ['Tipo', (u) => u.tipo], ['CNES', (u) => u.cnes], ['CNPJ', (u) => u.cnpj],
+      ['Município', (u) => u.municipio], ['Macrorregião', (u) => u.macrorregiao], ['Região de saúde', (u) => u.regiao_saude], ['Porte', (u) => (d.portes.find((p) => p.codigo === u.porte) || {}).nome || u.porte],
+      ['Leitos (CNES)', (u) => u.leitos], ['OSS', (u) => u.vw && u.vw.oss_sigla], ['Razão social da OSS', (u) => u.vw && u.vw.oss_nome], ['Contrato', (u) => u.contrato && u.contrato.numero],
+      ['Modalidade', (u) => u.contrato && nomeModCad(u.contrato.modalidade)], ['Início', (u) => u.contrato && dataC(u.contrato.inicio)], ['Fim', (u) => u.contrato && dataC(u.contrato.fim)],
+      ['Processo SEI', (u) => u.contrato && u.contrato.processo_sei], ['Valor mensal', (u) => u.contrato && u.contrato.valor_mensal], ['Valor global', (u) => u.contrato && u.contrato.valor_global],
+      ['Situação da vigência', (u) => alertaVigCad(u).txt], ['Complexidade', (u) => u.complexidade], ['Perfil', (u) => u.perfil_assistencial], ['Telefone', (u) => u.telefone], ['E-mail', (u) => u.email],
+      ['Diretor(a) geral', (u) => u.diretor_geral], ['Cadastro completo (%)', (u) => completudeCad(u).pct], ['Ativa', (u) => (u.ativo ? 'Sim' : 'Não')]];
+    const cel = (v) => { const s = v == null ? '' : String(v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const csv = '﻿' + [cols.map((c) => c[0]).join(';'), ...d.unidades.map((u) => cols.map((c) => cel(typeof c[1](u) === 'number' ? String(c[1](u)).replace('.', ',') : c[1](u))).join(';'))].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `cadastro_unidades_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  }
+
+  // ==================== FICHA ====================
+  async function abrirFichaCad(id, aba) {
+    const el = document.getElementById('cadastro-conteudo');
+    if (!CADS.ficha || CADS.ficha.unidade.id !== id) el.innerHTML = '<div class="text-muted"><span class="spinner"></span> Abrindo a ficha…</div>';
+    const r = await api('cadastro/ficha?id=' + encodeURIComponent(id));
+    // o usuário saiu desta ficha enquanto carregava: não redesenha por cima da tela atual
+    if (location.hash !== '#cadastro/' + id || document.getElementById('view-cadastro').style.display !== 'block') return;
+    if (!r.ok) { el.innerHTML = `<div class="cad-erro">${escC(r.erro)}</div>`; return; }
+    if (!CADS.ficha || CADS.ficha.unidade.id !== id) { CADS.aba = aba || 'unidade'; CADS.editando = null; }
+    if (aba) CADS.aba = aba;
+    CADS.ficha = r;
+    renderFichaCad();
+  }
+  async function recarregarCad(aba) {
+    const id = CADS.ficha && CADS.ficha.unidade.id;
+    await carregarCadSite();
+    if (id) await abrirFichaCad(id, aba || CADS.aba);
+  }
+  const ABAS_CAD = [['unidade', '🏥 Unidade'], ['oss', '🏛 OSS'], ['contrato', '📄 Contrato atual'], ['anteriores', '🗂 Contratos anteriores'], ['perfil', '🩺 Perfil assistencial'],
+    ['leitos', '🛏 Leitos e capacidade'], ['servicos', '🔬 Serviços'], ['historico', '🕘 Histórico']];
+  function renderFichaCad() {
+    const f = CADS.ficha, u = f.unidade, d = CADS.dados;
+    const lin = d.unidades.find((x) => x.id === u.id) || { ...u, contrato: f.contratos.find((c) => c.atual) || null, n_leitos: f.leitos.length, n_itens: f.itens.length, vw: null };
+    const cp = completudeCad(lin), al = alertaVigCad(lin), atual = f.contratos.find((c) => c.atual);
+    const tipoNome = (d.tipos.find((t) => t.codigo === u.tipo) || {}).nome || u.tipo;
+    const el = document.getElementById('cadastro-conteudo');
+    el.innerHTML = `<div class="cad">
+      <div class="cad-faixa"><div><button class="cad-voltar" onclick="abrirCadastroSite('#cadastro')">← Unidades</button>
+          <div class="cad-sobre">${escC(tipoNome)}${u.municipio ? ' · ' + escC(u.municipio) : ''}${u.macrorregiao ? ' · Macro ' + escC(u.macrorregiao) : ''}${u.regiao_saude ? ' · Região ' + escC(u.regiao_saude) : ''}</div>
+          <h2>${u.sigla ? `<span class="cad-sigla-g">${escC(u.sigla)}</span> ` : ''}${escC(u.nome)}${u.ativo ? '' : ' <span class="cad-mod">inativa</span>'}</h2>
+          <div class="cad-faixa-info">${atual ? `Contrato ${escC(atual.numero)} · ${escC(atual.cad_oss ? atual.cad_oss.sigla : '')} · <span class="cad-vig ${al.cls}">${escC(al.txt)}</span>` : '<span class="cad-vig sem">Sem contrato atual</span>'}</div></div>
+        <div class="cad-anel" style="--p:${cp.pct}"><b>${cp.pct}%</b><span>cadastro</span></div></div>
+      <div class="cad-bandeira"><span></span><span></span><span></span></div>
+      ${cp.falta.length ? `<details class="cad-pend"><summary>⚠ ${cp.falta.length} informação(ões) faltando nesta ficha</summary><div>${['Unidade', 'Perfil', 'Contrato', 'OSS', 'Leitos'].map((g) => { const fs = cp.falta.filter((x) => x[0] === g); return fs.length ? `<p><b>${g}:</b> ${fs.map((x) => escC(x[1])).join(', ')}</p>` : ''; }).join('')}</div></details>` : ''}
+      <div class="cad-abas">${ABAS_CAD.map(([k, t]) => `<button class="${CADS.aba === k ? 'ativa' : ''}" onclick="trocarAbaCad('${k}')">${t}${k === 'anteriores' ? ` <small>${f.contratos.filter((c) => !c.atual).length}</small>` : ''}</button>`).join('')}</div>
+      <div class="cad-corpo" id="cad-corpo">${htmlAbaCad()}</div></div>`;
+    document.title = `${u.sigla || u.nome} · Cadastro · SEI Monitor`;
+  }
+  function trocarAbaCad(k) {
+    if (CADS.editando && !confirm('Há uma edição aberta sem salvar. Sair mesmo assim?')) return;
+    CADS.aba = k; CADS.editando = null; renderFichaCad();
+  }
+  const podeEditarCad = () => !!(CADS.dados && CADS.dados.pode_editar);
+  const btnEditarCad = (secao) => (podeEditarCad() && !CADS.editando ? `<button class="cad-link" onclick="CADS.editando='${secao}'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">✎ Editar</button>` : '');
+  // campos de leitura e de edição
+  const dl = (pares) => `<dl class="cad-dl">${pares.map(([r, v, larg]) => `<div class="${larg ? 'larg' : ''}"><dt>${escC(r)}</dt><dd>${v === '' || v == null ? '<span class="cad-vazio-c">não informado</span>' : v}</dd></div>`).join('')}</dl>`;
+  function campoCad(nome, valor, opt = {}) {
+    const id = 'cadf-' + nome, rot = opt.rot || ROTULOS_CAD[nome] || nome;
+    let ent;
+    if (opt.tipo === 'select') ent = `<select id="${id}" data-cad="${nome}">${opt.vazio === false ? '' : '<option value="">—</option>'}${opt.opcoes.map(([v, t]) => `<option value="${escC(v)}" ${String(valor ?? '') === String(v) ? 'selected' : ''}>${escC(t)}</option>`).join('')}</select>`;
+    else if (opt.tipo === 'textarea') ent = `<textarea id="${id}" data-cad="${nome}" rows="${opt.linhas || 3}">${escC(valor ?? '')}</textarea>`;
+    else if (opt.tipo === 'bool') ent = `<label class="cad-chk"><input type="checkbox" id="${id}" data-cad="${nome}" data-cad-tipo="bool" ${valor ? 'checked' : ''}> ${escC(opt.texto || 'Sim')}</label>`;
+    else ent = `<input id="${id}" data-cad="${nome}" data-cad-tipo="${opt.tipo || 'texto'}" value="${escC(opt.tipo === 'data' ? dataC(valor) : opt.tipo === 'moeda' && valor != null ? Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : (valor ?? ''))}"
+      ${opt.lista ? `list="cadl-${nome}"` : ''} placeholder="${escC(opt.ph || (opt.tipo === 'data' ? 'dd/mm/aaaa' : opt.tipo === 'moeda' ? '0,00' : ''))}">${opt.lista ? `<datalist id="cadl-${nome}">${opt.lista.map((x) => `<option value="${escC(x)}">`).join('')}</datalist>` : ''}`;
+    return `<label class="cad-campo ${opt.larg ? 'larg' : ''}"><span>${escC(rot)}${opt.dica ? ` <small>${escC(opt.dica)}</small>` : ''}</span>${ent}<em class="cad-err" data-cad-err="${nome}"></em></label>`;
+  }
+  // lê e valida os campos de uma seção
+  function lerCamposCad(raiz) {
+    const out = {}; let ok = true;
+    raiz.querySelectorAll('[data-cad]').forEach((el) => {
+      const k = el.dataset.cad, t = el.dataset.cadTipo, err = raiz.querySelector(`[data-cad-err="${k}"]`);
+      let v = t === 'bool' ? el.checked : el.value;
+      let msg = '';
+      if (t === 'data') { const x = dataISO(v); if (Number.isNaN(x)) msg = 'Use dd/mm/aaaa.'; else v = x; }
+      else if (t === 'moeda' || t === 'numero' || t === 'pct' || t === 'inteiro') { const x = numBR(v); if (Number.isNaN(x)) msg = 'Número inválido.'; else v = t === 'inteiro' && x != null ? Math.round(x) : x; }
+      else if (t === 'cnpj' && v.trim()) { if (!cnpjOk(v)) msg = 'CNPJ inválido (confira os dígitos).'; else v = fmtCnpj(v); }
+      else if (t === 'cnes' && v.trim() && !/^\d{7}$/.test(v.replace(/\D/g, ''))) msg = 'O CNES tem 7 dígitos.';
+      else if (t === 'email' && v.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())) msg = 'E-mail inválido.';
+      if (err) err.textContent = msg;
+      if (msg) ok = false; else out[k] = v;
+    });
+    return { campos: out, ok };
+  }
+  const rodapeEdicaoCad = (fn) => `<div class="cad-rod"><span class="cad-st" id="cad-st"></span><button class="cad-btn cad-btn-claro" onclick="CADS.editando=null; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">Cancelar</button><button class="cad-btn" onclick="${fn}">Salvar esta seção</button></div>`;
+  async function salvarSecaoCad(acao, extra, aba) {
+    const corpo = document.getElementById('cad-corpo'), st = document.getElementById('cad-st');
+    const sec = corpo.querySelector('.cad-edicao');
+    const { campos, ok } = lerCamposCad(sec);
+    if (!ok) { st.textContent = 'Corrija os campos em vermelho.'; return; }
+    if (extra && extra.montar) Object.assign(campos, extra.montar(sec));
+    st.textContent = 'Salvando…';
+    const r = await api('cadastro/' + acao, { ...(extra || {}), montar: undefined, campos });
+    if (!r.ok) { st.textContent = '⚠ ' + (r.erro || 'Não consegui salvar.'); return; }
+    CADS.editando = null;
+    await recarregarCad(aba);
+    toastCad('✓ Salvo');
+    return r;
+  }
+  function toastCad(t) { const x = document.createElement('div'); x.className = 'cad-toast'; x.textContent = t; document.body.appendChild(x); setTimeout(() => x.remove(), 2200); }
+
+  function htmlAbaCad() {
+    const f = CADS.ficha, u = f.unidade, d = CADS.dados, ed = CADS.editando;
+    const atual = f.contratos.find((c) => c.atual);
+    const tipos = d.tipos.map((t) => [t.codigo, t.nome]);
+    const portes = d.portes.filter((p) => !p.aplica_a || p.aplica_a === u.tipo || (u.tipo === 'maternidade' && p.aplica_a === 'hospital')).map((p) => [p.codigo, p.nome]);
+    const nomePorte = (d.portes.find((p) => p.codigo === u.porte) || {}).nome || u.porte;
+    switch (CADS.aba) {
+      case 'unidade': {
+        if (ed === 'unidade') return `<div class="cad-edicao"><h3>Unidade</h3>
+          <h4>Identificação</h4><div class="cad-form">${campoCad('nome', u.nome, { larg: true })}${campoCad('sigla', u.sigla)}${campoCad('tipo', u.tipo, { tipo: 'select', opcoes: tipos, vazio: false })}
+            ${campoCad('subtipo', u.subtipo, { lista: ['Geral', 'Especializado'] })}${campoCad('cnes', u.cnes, { tipo: 'cnes' })}${campoCad('cnpj', u.cnpj, { tipo: 'cnpj' })}${campoCad('ativo', u.ativo, { tipo: 'bool', texto: 'Unidade ativa' })}</div>
+          <h4>Localização</h4><div class="cad-form">${campoCad('endereco', u.endereco, { larg: true })}${campoCad('cep', u.cep)}${campoCad('municipio', u.municipio)}
+            ${campoCad('macrorregiao', u.macrorregiao, { tipo: 'select', opcoes: ROMANOS_MACRO.map((x) => [x, x === 'Itinerante' ? x : 'Macro ' + x]) })}${campoCad('regiao_saude', u.regiao_saude, { tipo: 'select', opcoes: ROMANOS_REGIAO.map((x) => [x, x === 'Itinerante' ? x : x + ' Região de Saúde']) })}</div>
+          <h4>Estrutura e histórico</h4><div class="cad-form">${campoCad('porte', u.porte, { tipo: 'select', opcoes: portes })}${campoCad('leitos', u.leitos, { tipo: 'inteiro', dica: 'nº de leitos de internação no CNES' })}
+            ${campoCad('data_inauguracao', u.data_inauguracao, { tipo: 'data' })}${campoCad('inicio_gestao_oss', u.inicio_gestao_oss, { ph: 'ex.: Março/2024' })}</div>
+          <h4>Contatos e dirigentes</h4><div class="cad-form">${campoCad('telefone', u.telefone)}${campoCad('email', u.email, { tipo: 'email' })}${campoCad('diretor_geral', u.diretor_geral)}${campoCad('diretor_tecnico', u.diretor_tecnico)}${campoCad('diretor_administrativo', u.diretor_administrativo)}</div>
+          <div class="cad-form">${campoCad('observacoes', u.observacoes, { tipo: 'textarea', larg: true })}</div>
+          ${rodapeEdicaoCad(`salvarSecaoCad('salvar-unidade', { id: '${u.id}' }, 'unidade')`)}</div>`;
+        const mons = (d.monitor_unidades || []);
+        const ligadas = mons.filter((m) => m.cad_unidade_id === u.id), livres = mons.filter((m) => !m.cad_unidade_id);
+        return `<div class="cad-sec"><div class="cad-sec-cab"><h3>Identificação</h3>${btnEditarCad('unidade')}</div>
+          ${dl([['Nome', escC(u.nome), true], ['Sigla', escC(u.sigla)], ['Tipo', escC((d.tipos.find((t) => t.codigo === u.tipo) || {}).nome || u.tipo)], ['Subtipo', escC(u.subtipo)], ['CNES', escC(u.cnes)], ['CNPJ', escC(fmtCnpj(u.cnpj))], ['Código no cadastro', escC(u.codigo)], ['Situação', u.ativo ? 'Ativa' : '<b>Inativa</b>']])}
+          <h3>Localização</h3>${dl([['Endereço', escC(u.endereco), true], ['CEP', escC(u.cep)], ['Município', escC(u.municipio)], ['Macrorregião', escC(u.macrorregiao)], ['Região de saúde', escC(u.regiao_saude)]])}
+          <h3>Estrutura e histórico</h3>${dl([['Porte', escC(nomePorte)], ['Leitos de internação (CNES)', escC(u.leitos)], ['Inauguração', dataC(u.data_inauguracao)], ['Início da gestão pela OSS', escC(u.inicio_gestao_oss)]])}
+          <h3>Contatos e dirigentes</h3>${dl([['Telefone', escC(u.telefone)], ['E-mail', escC(u.email)], ['Diretor(a) geral', escC(u.diretor_geral)], ['Diretor(a) técnico(a)', escC(u.diretor_tecnico)], ['Diretor(a) administrativo(a)', escC(u.diretor_administrativo)]])}
+          ${u.observacoes ? `<h3>Observações</h3><p class="cad-obs">${escC(u.observacoes)}</p>` : ''}
+          <h3>Nos processos do SEI Monitor</h3>
+          <div class="cad-sub" style="margin-bottom:6px">Nome(s) desta unidade nos processos acompanhados. É por esta ligação que os despachos e notificações puxam OSS e contrato.</div>
+          <div>${ligadas.map((m) => `<span class="cad-chip">${escC(m.nome)}${podeEditarCad() ? ` <button class="cad-x" title="Desligar" onclick="ligarMonitorCad('${m.id}', null)">✕</button>` : ''}</span>`).join('') || '<span class="cad-vazio-c">nenhuma unidade do SEI Monitor ligada a esta ficha</span>'}
+            ${podeEditarCad() && livres.length ? `<select onchange="if(this.value) ligarMonitorCad(this.value, '${u.id}')"><option value="">+ ligar unidade do SEI Monitor…</option>${livres.map((m) => `<option value="${m.id}">${escC(m.nome)}</option>`).join('')}</select>` : ''}</div></div>`;
+      }
+      case 'oss': {
+        const o = atual && d.oss.find((x) => x.id === atual.oss_id);
+        if (!o) return `<div class="cad-sec"><p class="cad-vazio-c">Esta unidade não tem contrato atual, então não há OSS gestora. Cadastre o contrato na aba “Contrato atual”.</p></div>`;
+        const outras = d.unidades.filter((x) => x.contrato && x.contrato.oss_id === o.id && x.id !== u.id && x.ativo);
+        if (ed === 'oss') return htmlEdicaoOssCad(o, outras.length);
+        return `<div class="cad-sec"><div class="cad-sec-cab"><h3>OSS gestora</h3>${btnEditarCad('oss')}</div>
+          ${dl([['Sigla', escC(o.sigla)], ['Razão social', escC(o.nome), true], ['CNPJ', escC(fmtCnpj(o.cnpj))], ['Endereço', escC(o.endereco), true], ['CEP', escC(o.cep)], ['Município / UF', escC([o.municipio, o.uf].filter(Boolean).join('/'))],
+            ['Telefone', escC(o.telefone)], ['E-mail', escC(o.email)], ['Site', o.site ? `<a href="${escC(/^https?:/.test(o.site) ? o.site : 'https://' + o.site)}" target="_blank" rel="noopener">${escC(o.site)}</a>` : ''], ['Representante legal', escC(o.representante)], ['Cargo', escC(o.representante_cargo)],
+            ['Ato de qualificação como OS', escC(o.qualificacao), true], ['Data da qualificação', dataC(o.qualificacao_data)], ['Validade da qualificação', dataC(o.qualificacao_validade)]])}
+          ${o.observacoes ? `<p class="cad-obs">${escC(o.observacoes)}</p>` : ''}
+          <div class="cad-sub">Também gere: ${outras.map((x) => `<button class="cad-chip" onclick="abrirCadastroSite('#cadastro/${x.id}')">${escC(x.sigla || x.nome)}</button>`).join('') || 'nenhuma outra unidade'}</div></div>`;
+      }
+      case 'contrato': {
+        if (ed === 'contrato-novo') return htmlEdicaoContratoCad(null, 'novo');
+        if (!atual) return `<div class="cad-sec"><p class="cad-vazio-c">Nenhum contrato atual registrado.</p>${podeEditarCad() ? `<button class="cad-btn" onclick="CADS.editando='contrato-novo'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">+ Registrar contrato</button>` : ''}</div>`;
+        if (ed === 'contrato-' + atual.id) return htmlEdicaoContratoCad(atual, 'atual');
+        return `<div class="cad-sec">${htmlContratoCad(atual, true)}${podeEditarCad() && !ed ? `<div class="cad-rod"><button class="cad-btn cad-btn-claro" onclick="CADS.editando='contrato-novo'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()" title="Novo contrato (ex.: emergencial ou nova seleção): o atual passa para “Contratos anteriores”">+ Registrar novo contrato</button></div>` : ''}</div>`;
+      }
+      case 'anteriores': {
+        const ant = f.contratos.filter((c) => !c.atual);
+        if (ed === 'contrato-anterior') return htmlEdicaoContratoCad(null, 'anterior');
+        return `<div class="cad-sec"><div class="cad-sec-cab"><h3>Contratos anteriores</h3>${podeEditarCad() && !ed ? `<button class="cad-link" onclick="CADS.editando='contrato-anterior'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">+ Adicionar contrato anterior</button>` : ''}</div>
+          <div class="cad-sub" style="margin-bottom:8px">Nada é apagado: quando um contrato novo é registrado, o anterior vem para cá com todos os dados.</div>
+          ${ant.length ? ant.map((c) => ed === 'contrato-' + c.id ? htmlEdicaoContratoCad(c, 'anterior') : `<div class="cad-contrato-card">${htmlContratoCad(c, false)}</div>`).join('') : '<p class="cad-vazio-c">Nenhum contrato anterior registrado.</p>'}</div>`;
+      }
+      case 'perfil': {
+        if (ed === 'perfil') {
+          const pubs = String(u.publico_atendido || '').split(/\s*;\s*/).filter(Boolean);
+          return `<div class="cad-edicao"><h3>Perfil assistencial</h3><div class="cad-form">
+            ${['abrangencia', 'porte_levantamento', 'complexidade', 'perfil_assistencial', 'area_especializacao', 'atividade_ensino', 'funcionamento', 'porta_urgencia', 'classificacao_risco', 'acreditacao', 'prontuario_eletronico', 'sistema_gestao']
+              .map((k) => campoCad(k, u[k], { lista: PERFIL_OPC_CAD[k], larg: ['area_especializacao', 'atividade_ensino', 'funcionamento'].includes(k), ph: 'escolha ou digite' })).join('')}
+            ${campoCad('regioes_atendidas', u.regioes_atendidas, { tipo: 'inteiro' })}
+            <div class="cad-campo larg"><span>Público atendido</span><div class="cad-checks">${[...new Set([...PUBLICOS_CAD, ...pubs])].map((p) => `<label class="cad-chk"><input type="checkbox" data-cad-pub value="${escC(p)}" ${pubs.includes(p) ? 'checked' : ''}> ${escC(p)}</label>`).join('')}</div></div>
+            ${campoCad('perfil_posicao', u.perfil_posicao, { tipo: 'data', dica: 'data de referência do perfil' })}${campoCad('perfil_fonte', u.perfil_fonte, { larg: true })}</div>
+            ${rodapeEdicaoCad(`salvarSecaoCad('salvar-unidade', { id: '${u.id}', montar: (s) => ({ publico_atendido: [...s.querySelectorAll('[data-cad-pub]:checked')].map((x) => x.value).join('; ') || null }) }, 'perfil')`)}</div>`;
+        }
+        return `<div class="cad-sec"><div class="cad-sec-cab"><h3>Perfil assistencial</h3>${btnEditarCad('perfil')}</div>
+          ${dl([['Abrangência', escC(u.abrangencia)], ['Regiões de saúde atendidas', escC(u.regioes_atendidas)], ['Porte (como informado)', escC(u.porte_levantamento)], ['Complexidade', escC(u.complexidade)], ['Perfil', escC(u.perfil_assistencial)],
+            ['Área de especialização', escC(u.area_especializacao)], ['Atividade de ensino', escC(u.atividade_ensino), true], ['Público atendido', escC(u.publico_atendido), true], ['Funcionamento', escC(u.funcionamento), true],
+            ['Porta de urgência', escC(u.porta_urgencia)], ['Classificação de risco', escC(u.classificacao_risco)], ['Acreditação', escC(u.acreditacao)], ['Prontuário eletrônico', escC(u.prontuario_eletronico)], ['Sistema de gestão', escC(u.sistema_gestao)]])}
+          <div class="cad-fonte">${u.perfil_posicao ? `Posição em ${dataC(u.perfil_posicao)}` : 'Sem data de referência'}${u.perfil_fonte ? ' · ' + escC(u.perfil_fonte) : ''}</div></div>`;
+      }
+      case 'leitos': return htmlLeitosCad();
+      case 'servicos': return htmlServicosCad();
+      case 'historico': return htmlHistoricoCad();
+    }
+    return '';
+  }
+
+  function htmlContratoCad(c, ehAtual) {
+    const d = CADS.dados, sit = (d.situacoes.find((s) => s.codigo === c.situacao) || {}).nome || c.situacao;
+    const pct = (v) => (v == null ? '' : Number(v).toLocaleString('pt-BR') + '%');
+    return `<div class="cad-sec-cab"><h3>Contrato ${escC(c.numero)} ${selModCad(c.modalidade)}</h3>
+        <div>${podeEditarCad() && !CADS.editando ? `<button class="cad-link" onclick="CADS.editando='contrato-${c.id}'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">✎ Editar</button>${ehAtual ? '' : ` <button class="cad-link" onclick="tornarAtualCad('${c.id}')">↑ Tornar atual</button>`}` : ''}</div></div>
+      <h4>Identificação</h4>${dl([['OSS gestora', escC(c.cad_oss ? `${c.cad_oss.sigla} — ${c.cad_oss.nome}` : ''), true], ['Situação', escC(sit)], ['Processo SEI', escC(c.processo_sei)], ['Objeto', escC(c.objeto), true]])}
+      <h4>Vigência</h4>${dl([['Assinatura', dataC(c.data_assinatura)], ['Publicação no DOE', dataC(c.publicacao_doe)], ['Início', dataC(c.inicio)], ['Fim', dataC(c.fim)], ['Prazo', c.prazo_meses ? c.prazo_meses + ' meses' : ''],
+        ['Marco de 2 anos', dataC(c.vigencia_2anos)], ['Previsão de novo processo', dataC(c.previsao_novo_processo)]])}
+      <h4>Valores</h4>${dl([['Valor global', moedaC(c.valor_global)], ['Valor mensal da contratação', moedaC(c.valor_mensal)], ['Valor atual do repasse', moedaC(c.valor_repasse_atual)], ['Custeio mensal', moedaC(c.valor_custeio_mensal)],
+        ['Investimento', moedaC(c.valor_investimento)], ['Parte fixa', pct(c.parte_fixa_pct)], ['Parte variável', pct(c.parte_variavel_pct)], ['Dotação / fonte', escC(c.dotacao)]])}
+      <h4>Acompanhamento</h4>${dl([['Gestor(a) do contrato', escC(c.gestor_contrato)], ['Fiscal do contrato', escC(c.fiscal_contrato)], ['Comissão de acompanhamento', escC(c.comissao_acompanhamento), true]])}
+      ${c.observacoes ? `<p class="cad-obs">${escC(c.observacoes)}</p>` : ''}`;
+  }
+  function htmlEdicaoContratoCad(c, modo) {
+    const d = CADS.dados, u = CADS.ficha.unidade, v = c || {};
+    const ossOp = d.oss.filter((o) => o.ativo || o.id === v.oss_id).map((o) => [o.id, `${o.sigla} — ${o.nome}`]);
+    const titulo = !c ? (modo === 'novo' ? 'Novo contrato (passa a ser o atual)' : 'Contrato anterior') : `Contrato ${c.numero}`;
+    const extra = !c ? (modo === 'novo' ? `{ unidade_id: '${u.id}', tornar_atual: true }` : `{ unidade_id: '${u.id}', anterior: true }`) : `{ id: '${c.id}' }`;
+    return `<div class="cad-edicao"><h3>${escC(titulo)}</h3>
+      ${!c && modo === 'novo' && CADS.ficha.contratos.some((x) => x.atual) ? '<div class="cad-aviso">O contrato atual passará para “Contratos anteriores”, com todos os dados preservados.</div>' : ''}
+      <h4>Identificação</h4><div class="cad-form">${campoCad('numero', v.numero, { ph: 'ex.: 008/2026' })}${campoCad('modalidade', v.modalidade === 'regular' ? 'ordinario' : (v.modalidade || 'ordinario'), { tipo: 'select', opcoes: MODALIDADES_CAD, vazio: false })}
+        ${campoCad('situacao', v.situacao || (modo === 'anterior' ? 'encerrado' : 'vigente'), { tipo: 'select', opcoes: d.situacoes.map((s) => [s.codigo, s.nome]), vazio: false })}
+        ${campoCad('oss_id', v.oss_id, { tipo: 'select', opcoes: ossOp, larg: true })}${campoCad('processo_sei', v.processo_sei, { ph: '0000000000.000000/0000-00' })}${campoCad('objeto', v.objeto, { tipo: 'textarea', larg: true, linhas: 2 })}</div>
+      <h4>Vigência</h4><div class="cad-form">${campoCad('data_assinatura', v.data_assinatura, { tipo: 'data' })}${campoCad('publicacao_doe', v.publicacao_doe, { tipo: 'data' })}${campoCad('inicio', v.inicio, { tipo: 'data' })}${campoCad('fim', v.fim, { tipo: 'data' })}
+        ${campoCad('prazo_meses', v.prazo_meses, { tipo: 'inteiro' })}${campoCad('vigencia_2anos', v.vigencia_2anos, { tipo: 'data' })}${campoCad('previsao_novo_processo', v.previsao_novo_processo, { tipo: 'data' })}</div>
+      <h4>Valores</h4><div class="cad-form">${campoCad('valor_global', v.valor_global, { tipo: 'moeda' })}${campoCad('valor_mensal', v.valor_mensal, { tipo: 'moeda' })}${campoCad('valor_repasse_atual', v.valor_repasse_atual, { tipo: 'moeda' })}
+        ${campoCad('valor_custeio_mensal', v.valor_custeio_mensal, { tipo: 'moeda' })}${campoCad('valor_investimento', v.valor_investimento, { tipo: 'moeda' })}${campoCad('parte_fixa_pct', v.parte_fixa_pct, { tipo: 'pct', ph: 'ex.: 90' })}${campoCad('parte_variavel_pct', v.parte_variavel_pct, { tipo: 'pct', ph: 'ex.: 10' })}
+        ${campoCad('dotacao', v.dotacao, { larg: true })}</div>
+      <h4>Acompanhamento</h4><div class="cad-form">${campoCad('gestor_contrato', v.gestor_contrato)}${campoCad('fiscal_contrato', v.fiscal_contrato)}${campoCad('comissao_acompanhamento', v.comissao_acompanhamento, { larg: true })}${campoCad('observacoes', v.observacoes, { tipo: 'textarea', larg: true })}</div>
+      ${rodapeEdicaoCad(`salvarContratoCad(${extra})`)}</div>`;
+  }
+  async function salvarContratoCad(extra) {
+    const sec = document.querySelector('#cad-corpo .cad-edicao'), st = document.getElementById('cad-st');
+    const { campos } = lerCamposCad(sec);
+    if (!String(campos.numero || '').trim()) { const e = sec.querySelector('[data-cad-err="numero"]'); if (e) e.textContent = 'Informe o número.'; st.textContent = 'Informe o número do contrato.'; return; }
+    if (campos.inicio && campos.fim && campos.fim < campos.inicio) { st.textContent = 'O fim da vigência está antes do início.'; return; }
+    if (campos.parte_fixa_pct != null && campos.parte_variavel_pct != null && Math.abs(campos.parte_fixa_pct + campos.parte_variavel_pct - 100) > 0.01) { st.textContent = 'Parte fixa + parte variável deveriam somar 100%.'; return; }
+    await salvarSecaoCad('salvar-contrato', extra, extra.anterior ? 'anteriores' : extra.tornar_atual ? 'contrato' : CADS.aba);
+  }
+  async function tornarAtualCad(id) {
+    if (!confirm('Tornar este o contrato atual? O atual de hoje passará para “Contratos anteriores”.')) return;
+    const r = await api('cadastro/salvar-contrato', { id, tornar_atual: true, campos: {} });
+    if (!r.ok) { alert(r.erro); return; }
+    await recarregarCad('contrato'); toastCad('✓ Contrato atual alterado');
+  }
+  function htmlEdicaoOssCad(o, nOutras) {
+    return `<div class="cad-edicao"><h3>${o ? 'OSS ' + escC(o.sigla) : 'Nova OSS'}</h3>
+      ${o && nOutras ? `<div class="cad-aviso">Esta OSS também gere ${nOutras} outra(s) unidade(s): a alteração vale para todas.</div>` : ''}
+      <div class="cad-form">${campoCad('sigla', o && o.sigla)}${campoCad('nome', o && o.nome, { rot: 'Razão social', larg: true })}${campoCad('cnpj', o && o.cnpj, { tipo: 'cnpj' })}
+        ${campoCad('endereco', o && o.endereco, { larg: true })}${campoCad('cep', o && o.cep)}${campoCad('municipio', o && o.municipio)}${campoCad('uf', (o && o.uf) || 'PE')}
+        ${campoCad('telefone', o && o.telefone)}${campoCad('email', o && o.email, { tipo: 'email' })}${campoCad('site', o && o.site)}
+        ${campoCad('representante', o && o.representante)}${campoCad('representante_cargo', o && o.representante_cargo)}
+        ${campoCad('qualificacao', o && o.qualificacao, { larg: true, ph: 'ex.: Decreto nº 57.879, de 13 de dezembro de 2024' })}${campoCad('qualificacao_data', o && o.qualificacao_data, { tipo: 'data' })}${campoCad('qualificacao_validade', o && o.qualificacao_validade, { tipo: 'data' })}
+        ${campoCad('ativo', o ? o.ativo : true, { tipo: 'bool', texto: 'OSS ativa' })}${campoCad('observacoes', o && o.observacoes, { tipo: 'textarea', larg: true })}</div>
+      ${rodapeEdicaoCad(`salvarSecaoCad('salvar-oss', ${o ? `{ id: '${o.id}' }` : '{}'}, 'oss')`)}</div>`;
+  }
+  function editarOssCad(id) {
+    const o = id ? CADS.dados.oss.find((x) => x.id === id) : null;
+    const el = document.getElementById('cadastro-conteudo');
+    el.innerHTML = `<div class="cad"><div class="cad-faixa"><div><button class="cad-voltar" onclick="abrirCadastroSite('#cadastro/oss')">← OSS</button><h2>${o ? escC(o.sigla) : 'Nova OSS'}</h2></div></div><div class="cad-bandeira"><span></span><span></span><span></span></div>
+      <div class="cad-corpo" id="cad-corpo">${htmlEdicaoOssCad(o, o ? CADS.dados.unidades.filter((u) => u.contrato && u.contrato.oss_id === o.id).length : 0)}</div></div>`;
+    CADS.editando = 'oss-lista'; CADS.ficha = null;
+    // depois de salvar, volta para a lista das OSS
+    const btn = el.querySelector('.cad-rod .cad-btn:not(.cad-btn-claro)');
+    btn.onclick = async () => {
+      const sec = el.querySelector('.cad-edicao'), st = document.getElementById('cad-st');
+      const { campos, ok } = lerCamposCad(sec); if (!ok) { st.textContent = 'Corrija os campos em vermelho.'; return; }
+      st.textContent = 'Salvando…';
+      const r = await api('cadastro/salvar-oss', { id: o ? o.id : null, campos });
+      if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+      CADS.editando = null; await carregarCadSite(); abrirCadastroSite('#cadastro/oss'); toastCad('✓ OSS salva');
+    };
+    el.querySelector('.cad-rod .cad-btn-claro').onclick = () => { CADS.editando = null; abrirCadastroSite('#cadastro/oss'); };
+  }
+  function novaUnidadeCad() {
+    if (!podeEditarCad()) return;
+    const d = CADS.dados, el = document.getElementById('cadastro-conteudo');
+    if (location.hash !== '#cadastro/nova') history.pushState(null, '', '#cadastro/nova');
+    el.innerHTML = `<div class="cad"><div class="cad-faixa"><div><button class="cad-voltar" onclick="abrirCadastroSite('#cadastro')">← Unidades</button><h2>Nova unidade</h2></div></div><div class="cad-bandeira"><span></span><span></span><span></span></div>
+      <div class="cad-corpo"><div class="cad-edicao"><div class="cad-aviso">Comece pelo essencial. Depois de criada, a ficha abre e você completa contrato, OSS, perfil, leitos e serviços.</div>
+        <div class="cad-form">${campoCad('nome', '', { larg: true })}${campoCad('sigla', '')}${campoCad('tipo', '', { tipo: 'select', opcoes: d.tipos.map((t) => [t.codigo, t.nome]) })}${campoCad('municipio', '')}
+          ${campoCad('macrorregiao', '', { tipo: 'select', opcoes: ROMANOS_MACRO.map((x) => [x, x]) })}${campoCad('regiao_saude', '', { tipo: 'select', opcoes: ROMANOS_REGIAO.map((x) => [x, x]) })}${campoCad('cnes', '', { tipo: 'cnes' })}${campoCad('cnpj', '', { tipo: 'cnpj' })}</div>
+        <div class="cad-rod"><span class="cad-st" id="cad-st"></span><button class="cad-btn" id="cad-criar">Criar e abrir a ficha</button></div></div></div></div>`;
+    el.querySelector('#cad-criar').onclick = async () => {
+      const sec = el.querySelector('.cad-edicao'), st = document.getElementById('cad-st');
+      const { campos, ok } = lerCamposCad(sec);
+      if (!ok) { st.textContent = 'Corrija os campos em vermelho.'; return; }
+      if (!campos.nome || !campos.tipo) { st.textContent = 'Informe pelo menos o nome e o tipo.'; return; }
+      const r = await api('cadastro/salvar-unidade', { campos });
+      if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+      await carregarCadSite(); abrirCadastroSite('#cadastro/' + r.unidade.id);
+    };
+  }
+  async function ligarMonitorCad(monitorId, cadId) {
+    const r = await api('cadastro/ligar-monitor', { monitor_id: monitorId, cad_id: cadId });
+    if (!r.ok) { alert(r.erro); return; }
+    await recarregarCad('unidade');
+  }
+
+  // ---------- leitos, capacidade e profissionais ----------
+  function htmlLeitosCad() {
+    const f = CADS.ficha, u = f.unidade, ed = CADS.editando;
+    const soma = (ls, k) => ls.reduce((s, l) => s + (Number(l[k]) || 0), 0);
+    const classes = [...new Set(f.leitos.map((l) => l.classe || 'Outros'))];
+    if (ed === 'leitos') {
+      return `<div class="cad-edicao"><h3>Leitos por tipo</h3><div class="cad-sub">Uma linha por tipo de leito. “Previstos” = previstos no contrato de gestão; “Em funcionamento” = na data de referência do perfil.</div>
+        <table class="cad-tab-ed" id="cad-leitos-ed"><thead><tr><th>Classe</th><th>Agrupamento</th><th>Tipo de leito</th><th>Previstos</th><th>Em funcionamento</th><th></th></tr></thead>
+        <tbody>${(f.leitos.length ? f.leitos : [{}]).map((l) => linhaLeitoCad(l)).join('')}</tbody></table>
+        <datalist id="cadl-classe"><option value="Internação"><option value="Complementar"><option value="Urgência/observação"></datalist>
+        <datalist id="cadl-agrup">${['Clínicos', 'Cirúrgicos', 'Obstétricos', 'Pediátricos', 'Saúde mental', 'Hospital-dia', 'UTI adulto', 'UTI pediátrica', 'UTI neonatal', 'UTI coronariana e queimados', 'Cuidados intermediários (UCI)', 'AVC e isolamento', 'Urgência e observação'].map((x) => `<option value="${x}">`).join('')}</datalist>
+        <button class="cad-link" onclick="document.querySelector('#cad-leitos-ed tbody').insertAdjacentHTML('beforeend', linhaLeitoCad({}))">+ linha</button>
+        <div class="cad-rod"><span class="cad-st" id="cad-st"></span><button class="cad-btn cad-btn-claro" onclick="CADS.editando=null; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">Cancelar</button><button class="cad-btn" onclick="salvarLeitosCad()">Salvar leitos</button></div></div>`;
+    }
+    if (ed === 'capacidade') {
+      const cap = u.capacidade || {}, pro = u.profissionais || {};
+      return `<div class="cad-edicao"><h3>Capacidade instalada</h3><div class="cad-form">${CAPACIDADE_CAD.map(([k, r]) => `<label class="cad-campo"><span>${escC(r)}</span><input data-cap="${k}" value="${cap[k] ?? ''}" inputmode="numeric"></label>`).join('')}</div>
+        <h3>Profissionais (quantidade de pessoas por vínculo)</h3><div class="cad-form">${PROFISSIONAIS_CAD.map(([k, r]) => `<label class="cad-campo"><span>${escC(r)}</span><input data-pro="${k}" value="${pro[k] ?? ''}" inputmode="numeric"></label>`).join('')}</div>
+        <div class="cad-rod"><span class="cad-st" id="cad-st"></span><button class="cad-btn cad-btn-claro" onclick="CADS.editando=null; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">Cancelar</button><button class="cad-btn" onclick="salvarCapacidadeCad()">Salvar</button></div></div>`;
+    }
+    const cap = u.capacidade || {}, pro = u.profissionais || {};
+    const totMed = ['medicos_pj', 'medicos_clt', 'medicos_cooperativa', 'medicos_pf'].reduce((s, k) => s + (Number(pro[k]) || 0), 0);
+    const totPro = PROFISSIONAIS_CAD.reduce((s, [k]) => s + (Number(pro[k]) || 0), 0);
+    return `<div class="cad-sec"><div class="cad-sec-cab"><h3>Leitos por tipo</h3>${btnEditarCad('leitos')}</div>
+      ${f.leitos.length ? `<div class="cad-kpis">${classes.map((c) => { const ls = f.leitos.filter((l) => (l.classe || 'Outros') === c); const p = soma(ls, 'previstos'), fu = soma(ls, 'funcionamento');
+        return `<div class="cad-kpi"><span>${escC(c)}</span><b>${fu}</b><small>em funcionamento · ${p} previstos${p ? ` <i class="${fu < p ? 'neg' : fu > p ? 'pos' : ''}">(${fu - p >= 0 ? '+' : ''}${fu - p})</i>` : ''}</small></div>`; }).join('')}</div>
+        <table class="cad-tabela cad-tabela-simples"><thead><tr><th>Classe</th><th>Agrupamento</th><th>Tipo de leito</th><th>Previstos</th><th>Em funcionamento</th></tr></thead>
+        <tbody>${f.leitos.map((l) => `<tr><td>${escC(l.classe)}</td><td>${escC(l.agrupamento)}</td><td>${escC(l.tipo)}</td><td class="num">${l.previstos ?? '—'}</td><td class="num ${l.previstos != null && l.funcionamento != null && l.funcionamento < l.previstos ? 'neg' : ''}">${l.funcionamento ?? '—'}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="cad-vazio-c">Nenhum leito por tipo registrado.</p>'}
+      <div class="cad-sec-cab" style="margin-top:18px"><h3>Capacidade instalada e profissionais</h3>${btnEditarCad('capacidade')}</div>
+      <div class="cad-kpis">${CAPACIDADE_CAD.filter(([k]) => cap[k] != null).map(([k, r]) => `<div class="cad-kpi pequeno"><span>${escC(r)}</span><b>${cap[k]}</b></div>`).join('') || '<p class="cad-vazio-c">Capacidade instalada não informada.</p>'}</div>
+      ${totPro ? `<div class="cad-kpis">${PROFISSIONAIS_CAD.map(([k, r]) => `<div class="cad-kpi pequeno"><span>${escC(r)}</span><b>${pro[k] ?? '—'}</b></div>`).join('')}<div class="cad-kpi pequeno destaque"><span>Total de vínculos</span><b>${totPro}</b><small>${Math.round(totMed / totPro * 100)}% médicos</small></div></div>` : '<p class="cad-vazio-c">Quantidade de profissionais não informada.</p>'}
+      <div class="cad-fonte">${u.perfil_posicao ? `Posição em ${dataC(u.perfil_posicao)}` : ''}${u.perfil_fonte ? ' · ' + escC(u.perfil_fonte) : ''}</div></div>`;
+  }
+  function linhaLeitoCad(l) {
+    return `<tr><td><input data-l="classe" list="cadl-classe" value="${escC(l.classe || '')}"></td><td><input data-l="agrupamento" list="cadl-agrup" value="${escC(l.agrupamento || '')}"></td>
+      <td><input data-l="tipo" value="${escC(l.tipo || '')}" placeholder="ex.: Clínica médica geral"><input type="hidden" data-l="grupo" value="${escC(l.grupo || '')}"></td>
+      <td><input data-l="previstos" value="${l.previstos ?? ''}" inputmode="numeric" class="num"></td><td><input data-l="funcionamento" value="${l.funcionamento ?? ''}" inputmode="numeric" class="num"></td>
+      <td><button class="cad-x" title="Tirar esta linha" onclick="this.closest('tr').remove()">✕</button></td></tr>`;
+  }
+  async function salvarLeitosCad() {
+    const st = document.getElementById('cad-st');
+    const linhas = [...document.querySelectorAll('#cad-leitos-ed tbody tr')].map((tr) => Object.fromEntries([...tr.querySelectorAll('[data-l]')].map((i) => [i.dataset.l, i.value.trim()]))).filter((l) => l.tipo);
+    for (const l of linhas) for (const k of ['previstos', 'funcionamento']) if (l[k] !== '' && !/^\d+$/.test(l[k])) { st.textContent = `“${l.tipo}”: ${k === 'previstos' ? 'previstos' : 'em funcionamento'} deve ser um número inteiro.`; return; }
+    st.textContent = 'Salvando…';
+    const r = await api('cadastro/salvar-leitos', { unidade_id: CADS.ficha.unidade.id, leitos: linhas });
+    if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+    CADS.editando = null; await recarregarCad('leitos'); toastCad('✓ Leitos salvos');
+  }
+  async function salvarCapacidadeCad() {
+    const st = document.getElementById('cad-st'), sec = document.querySelector('#cad-corpo .cad-edicao');
+    const ler = (attr) => { const o = {}; let ruim = ''; sec.querySelectorAll(`[${attr}]`).forEach((i) => { const v = i.value.trim(); if (v === '') return; if (!/^\d+$/.test(v)) ruim = i.closest('label').querySelector('span').textContent; else o[i.getAttribute(attr)] = Number(v); }); return { o, ruim }; };
+    const cap = ler('data-cap'), pro = ler('data-pro');
+    if (cap.ruim || pro.ruim) { st.textContent = `“${cap.ruim || pro.ruim}” deve ser um número inteiro.`; return; }
+    st.textContent = 'Salvando…';
+    const r = await api('cadastro/salvar-unidade', { id: CADS.ficha.unidade.id, campos: { capacidade: cap.o, profissionais: pro.o } });
+    if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+    CADS.editando = null; await recarregarCad('leitos'); toastCad('✓ Salvo');
+  }
+
+  // ---------- serviços (itens do perfil) ----------
+  function htmlServicosCad() {
+    const f = CADS.ficha, ed = CADS.editando, B = BLOCOS_CAD.find((x) => x.b === CADS.bloco) || BLOCOS_CAD[0];
+    const doBloco = f.itens.filter((i) => i.bloco === B.b);
+    const abas = `<div class="cad-subabas">${BLOCOS_CAD.map((x) => { const n = f.itens.filter((i) => i.bloco === x.b).length; return `<button class="${x.b === B.b ? 'ativa' : ''}" onclick="if(CADS.editando && !confirm('Sair sem salvar?')) return; CADS.editando=null; CADS.bloco='${x.b}'; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">${escC(x.rot)} <small>${n}</small></button>`; }).join('')}</div>`;
+    if (ed === 'itens') {
+      if (!CADS.catalogo) { api('cadastro/catalogo').then((r) => { CADS.catalogo = (r.ok && r.itens) || []; if (CADS.editando === 'itens') document.getElementById('cad-corpo').innerHTML = htmlAbaCad(); }); }
+      const sugest = (CADS.catalogo || []).filter((x) => x.bloco === B.b);
+      const grupos = [...new Set([...(B.grupos || []), ...sugest.map((x) => x.grupo).filter(Boolean)])];
+      return `${abas}<div class="cad-edicao"><h3>${escC(B.rot)}</h3>
+        <table class="cad-tab-ed" id="cad-itens-ed"><thead><tr>${grupos.length ? '<th>Grupo</th>' : ''}<th>Item</th>${B.cols.map((c) => `<th>${escC(c)}</th>`).join('')}<th></th></tr></thead>
+        <tbody>${(doBloco.length ? doBloco : [{}]).map((i) => linhaItemCad(i, B, grupos.length > 0)).join('')}</tbody></table>
+        <datalist id="cadl-itens">${[...new Set(sugest.map((x) => x.item))].sort().map((x) => `<option value="${escC(x)}">`).join('')}</datalist>
+        <datalist id="cadl-grupos">${grupos.map((x) => `<option value="${escC(x)}">`).join('')}</datalist>
+        ${(B.opc || []).map((o, k) => `<datalist id="cadl-v${k}">${o.map((x) => `<option value="${escC(x)}">`).join('')}</datalist>`).join('')}
+        <button class="cad-link" onclick="document.querySelector('#cad-itens-ed tbody').insertAdjacentHTML('beforeend', linhaItemCad({}, BLOCOS_CAD.find((x) => x.b === CADS.bloco), ${grupos.length > 0}))">+ item</button>
+        <div class="cad-rod"><span class="cad-st" id="cad-st"></span><button class="cad-btn cad-btn-claro" onclick="CADS.editando=null; document.getElementById('cad-corpo').innerHTML = htmlAbaCad()">Cancelar</button><button class="cad-btn" onclick="salvarItensCad()">Salvar ${escC(B.rot.toLowerCase())}</button></div></div>`;
+    }
+    const porGrupo = new Map(); doBloco.forEach((i) => { const g = i.grupo || ''; if (!porGrupo.has(g)) porGrupo.set(g, []); porGrupo.get(g).push(i); });
+    const cel = (v, k) => B.sim ? (v ? '<span class="cad-sim">✔</span>' : '') : `<span class="cad-val ${/^(Implantad|Habilitada|Própria|Sim$)/.test(v || '') ? 'v-ok' : /^(Em |Implantado, sem|Referência|Terceirizada – realizada dentro)/.test(v || '') ? 'v-med' : /^(Não possui|Não implantado|Não$)/.test(v || '') ? 'v-ruim' : ''}">${escC(v || '')}</span>`;
+    return `${abas}<div class="cad-sec"><div class="cad-sec-cab"><h3>${escC(B.rot)} <small>${doBloco.length}</small></h3>${btnEditarCad('itens')}</div>
+      ${doBloco.length ? [...porGrupo.entries()].map(([g, its]) => `${g ? `<h4>${escC(g)} <small>${its.length}</small></h4>` : ''}<table class="cad-tabela cad-tabela-simples"><thead><tr><th>Item</th>${B.cols.map((c) => `<th>${escC(c)}</th>`).join('')}</tr></thead>
+        <tbody>${its.map((i) => `<tr><td>${escC(i.item)}</td>${B.cols.map((c, k) => `<td>${cel(i['valor' + (k + 1)], k)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('')
+        : '<p class="cad-vazio-c">Nada registrado neste bloco.</p>'}
+      ${B.b === 'Governança' ? '<div class="cad-sub">“Complemento informado” é a segunda resposta do levantamento para este bloco (Sim/Não). Confirme o significado na planilha modelo antes de usar.</div>' : ''}</div>`;
+  }
+  function linhaItemCad(i, B, comGrupo) {
+    return `<tr>${comGrupo ? `<td><input data-i="grupo" list="cadl-grupos" value="${escC(i.grupo || '')}"></td>` : ''}<td><input data-i="item" list="cadl-itens" value="${escC(i.item || '')}" placeholder="escolha ou digite"></td>
+      ${B.cols.map((c, k) => B.sim ? `<td class="cen"><input type="checkbox" data-i="valor${k + 1}" ${i['valor' + (k + 1)] ? 'checked' : ''}></td>` : `<td><input data-i="valor${k + 1}" list="cadl-v${k}" value="${escC(i['valor' + (k + 1)] || '')}"></td>`).join('')}
+      <td><button class="cad-x" title="Tirar" onclick="this.closest('tr').remove()">✕</button></td></tr>`;
+  }
+  async function salvarItensCad() {
+    const st = document.getElementById('cad-st'), B = BLOCOS_CAD.find((x) => x.b === CADS.bloco);
+    const itens = [...document.querySelectorAll('#cad-itens-ed tbody tr')].map((tr) => Object.fromEntries([...tr.querySelectorAll('[data-i]')].map((i) => [i.dataset.i, i.type === 'checkbox' ? (i.checked ? 'Sim' : null) : i.value.trim()]))).filter((x) => x.item);
+    const vistos = new Set(); for (const x of itens) { const k = `${x.grupo || ''}|${x.item}`; if (vistos.has(k)) { st.textContent = `“${x.item}” aparece duas vezes.`; return; } vistos.add(k); }
+    st.textContent = 'Salvando…';
+    const r = await api('cadastro/salvar-itens', { unidade_id: CADS.ficha.unidade.id, bloco: B.b, itens });
+    if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+    CADS.editando = null; await recarregarCad('servicos'); toastCad('✓ ' + B.rot + ' salvas');
+  }
+
+  // ---------- histórico ----------
+  function htmlHistoricoCad() {
+    const h = CADS.ficha.historico || [];
+    if (!h.length) return '<div class="cad-sec"><p class="cad-vazio-c">Sem alterações registradas.</p></div>';
+    const IGN = ['atualizado_em', 'atualizado_por', 'criado_em', 'id', 'unidade_id', 'ordem'];
+    const val = (k, v) => { if (v == null || v === '') return '—'; if (typeof v === 'object') return Object.entries(v).map(([a, b]) => `${a.replace(/_/g, ' ')}: ${b}`).join(', ') || '—';
+      if (/^(valor_|valor$)/.test(k)) return moedaC(v); if (/^\d{4}-\d{2}-\d{2}$/.test(String(v))) return dataC(v); if (k === 'oss_id') return (CADS.dados.oss.find((o) => o.id === v) || {}).sigla || v; if (v === true) return 'sim'; if (v === false) return 'não'; return String(v); };
+    const desc = (x) => { const r = x.depois || x.antes || {}; return x.tabela === 'cad_contratos' ? `${r.numero || ''}` : x.tabela === 'cad_unidade_leitos' ? `leito “${r.tipo || ''}”` : x.tabela === 'cad_unidade_itens' ? `${(r.bloco || '').toLowerCase()} “${r.item || ''}”` : x.tabela === 'cad_oss' ? `OSS ${r.sigla || ''}` : ''; };
+    // os itens e leitos da carga inicial geram muitas linhas: agrupa por minuto/autor/tabela
+    const grupos = []; h.forEach((x) => { const chave = `${x.tabela}|${x.acao}|${x.autor}|${String(x.em).slice(0, 16)}`; const g = grupos[grupos.length - 1];
+      if (g && g.chave === chave && ['cad_unidade_itens', 'cad_unidade_leitos'].includes(x.tabela)) g.itens.push(x); else grupos.push({ chave, itens: [x] }); });
+    return `<div class="cad-sec"><h3>Histórico de alterações</h3><div class="cad-sub" style="margin-bottom:10px">Quem mudou o quê e quando. ${podeEditarCad() ? 'Alterações de unidade, OSS e contrato podem ser desfeitas.' : ''}</div>
+      <ol class="cad-hist">${grupos.map((g) => { const x = g.itens[0];
+        const quando = new Date(x.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        const verbo = { INSERT: 'incluiu', UPDATE: 'alterou', DELETE: 'removeu' }[x.acao] || x.acao;
+        if (g.itens.length > 1) return `<li><div class="cad-hist-cab"><b>${escC(x.autor)}</b> ${verbo} ${g.itens.length} registro(s) em ${escC((TABELAS_CAD[x.tabela] || x.tabela).toLowerCase())} <span>${quando}</span></div></li>`;
+        let corpo = '';
+        if (x.acao === 'UPDATE') {
+          const mud = Object.keys({ ...(x.antes || {}), ...(x.depois || {}) }).filter((k) => !IGN.includes(k) && JSON.stringify((x.antes || {})[k]) !== JSON.stringify((x.depois || {})[k]));
+          if (!mud.length) return '';
+          const linhaMud = (k) => {
+            const a = (x.antes || {})[k], d = (x.depois || {})[k];
+            // capacidade / profissionais: mostra só o que mudou dentro do objeto
+            if (a && d && typeof a === 'object' && typeof d === 'object') {
+              const ks = [...new Set([...Object.keys(a), ...Object.keys(d)])].filter((q) => JSON.stringify(a[q]) !== JSON.stringify(d[q]));
+              return ks.length ? `<li><b>${escC(ROTULOS_CAD[k] || k)}:</b> ${ks.map((q) => `${escC(q.replace(/_/g, ' '))} <s>${escC(a[q] ?? '—')}</s> → ${escC(d[q] ?? '—')}`).join('; ')}</li>` : '';
+            }
+            return `<li><b>${escC(ROTULOS_CAD[k] || k)}:</b> <s>${escC(val(k, a))}</s> → ${escC(val(k, d))}</li>`;
+          };
+          const lis = mud.map(linhaMud).join('');
+          if (!lis) return '';
+          corpo = `<ul>${lis}</ul>`;
+        }
+        return `<li><div class="cad-hist-cab"><b>${escC(x.autor)}</b> ${verbo} ${escC(TABELAS_CAD[x.tabela] || x.tabela)} ${escC(desc(x))} <span>${quando}</span>
+          ${podeEditarCad() && x.acao === 'UPDATE' && ['cad_unidades', 'cad_oss', 'cad_contratos'].includes(x.tabela) ? `<button class="cad-link" onclick="desfazerCad(${x.id})">↶ desfazer</button>` : ''}</div>${corpo}</li>`; }).join('')}</ol></div>`;
+  }
+  async function desfazerCad(id) {
+    if (!confirm('Voltar os campos desta alteração para o valor de antes?')) return;
+    const r = await api('cadastro/desfazer', { historico_id: id });
+    if (!r.ok) { alert(r.erro); return; }
+    await recarregarCad('historico'); toastCad('↶ Desfeito');
+  }
+
+  // ao sair do cadastro, tira o #cadastro do endereço
+  function sairRotaCadSite() { if (/^#cadastro/.test(location.hash)) history.pushState(null, '', location.pathname + location.search); document.title = 'SEI Monitor'; }
 </script>
 </body>
 </html>
