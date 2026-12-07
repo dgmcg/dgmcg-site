@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEI Monitor — Política de Privacidade</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1f2937; line-height: 1.6; }
+  h1 { color: #0b3d91; font-size: 1.6rem; }
+  h2 { color: #0b3d91; font-size: 1.1rem; margin-top: 28px; }
+  .data { color: #6b7280; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Política de Privacidade — Extensão SEI Monitor</h1>
+<p class="data">Última atualização: 7 de dezembro de 2026</p>
+
+<p>A extensão <b>SEI Monitor</b> para Google Chrome é uma ferramenta de apoio ao trabalho com o Sistema Eletrônico de Informações (SEI) do Governo de Pernambuco (<code>sei.pe.gov.br</code>). Esta política explica quais dados a extensão usa, para quê e com quem eles são compartilhados.</p>
+
+<h2>1. Dados tratados</h2>
+<ul>
+  <li><b>Dados de conta:</b> e-mail e senha informados no login. A senha é enviada apenas ao serviço de autenticação (Supabase) e não fica guardada na extensão; o que fica guardado no navegador (<code>chrome.storage.local</code>) é o token de sessão.</li>
+  <li><b>Conteúdo das páginas do SEI:</b> número e dados do processo aberto, andamentos e documentos que o próprio usuário pede para a extensão ler, extrair ou registrar.</li>
+  <li><b>Dados criados pelo usuário:</b> processos monitorados, etapas, notas e configurações do painel.</li>
+  <li><b>Chaves de API de IA</b> (opcional): somente se o usuário configurar um provedor de IA online.</li>
+</ul>
+
+<h2>2. Finalidade</h2>
+<p>Os dados são usados exclusivamente para oferecer as funções da extensão: mostrar o painel dentro do SEI, acompanhar processos e etapas, guardar notas, gerar relatórios e, quando o usuário pede, preencher textos no editor do SEI. Não há uso para publicidade, perfilamento ou venda de dados.</p>
+
+<h2>3. Onde os dados ficam e com quem são compartilhados</h2>
+<ul>
+  <li><b>Supabase</b> (banco de dados e autenticação do SEI Monitor): guarda a conta, os processos monitorados, etapas e notas.</li>
+  <li><b>IA local (Ollama):</b> quando usada, o texto é processado no próprio computador do usuário (<code>127.0.0.1</code>) e não sai da máquina.</li>
+  <li><b>IA online</b> (opcional — Groq, OpenAI, Anthropic ou Google Gemini): somente se o usuário configurar a própria chave, o texto enviado para análise é encaminhado ao provedor escolhido, sujeito à política de privacidade desse provedor.</li>
+</ul>
+<p>Nenhum dado é vendido ou repassado a terceiros fora dos casos acima.</p>
+
+<h2>4. Segurança</h2>
+<p>As comunicações usam HTTPS (exceto a IA local, que não sai do computador). O acesso aos dados no Supabase é restrito ao usuário autenticado.</p>
+
+<h2>5. Exclusão</h2>
+<p>O usuário pode sair da conta pelo botão "Sair" da extensão e remover a extensão a qualquer momento, o que apaga os dados guardados no navegador. Para excluir os dados guardados no servidor, entre em contato pelo e-mail abaixo.</p>
+
+<h2>6. Contato</h2>
+<p>Dúvidas sobre esta política: <b>modelagemcg@gmail.com</b></p>
+
+<h2>Uso limitado</h2>
+<p>O uso das informações recebidas pela extensão segue a <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Política de Dados do Usuário da Chrome Web Store</a>, incluindo os requisitos de Uso Limitado.</p>
+</body>
+</html>
