@@ -790,6 +790,36 @@
   .cad-oss-nova { border:2px dashed #C9D2E8; color:var(--pe-azul); font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; min-height:120px; font-size:14px; }
   .cad-toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--pe-verde, #13923D); color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; z-index:9999; box-shadow:0 4px 14px rgba(0,0,0,.2); }
   @media (max-width: 700px) { .cad-faixa { padding:14px; } .cad-corpo { padding:14px; } .cad-filtros input { min-width:100%; } }
+
+  /* ---------- integrações e exportação ---------- */
+  .integ-grade { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:800px) { .integ-grade { grid-template-columns:1fr; } }
+  .config-secao h4 { font-size:.85rem; margin:0 0 6px; color:#001E7F; }
+  .config-secao h4 small { background:#eef2fb; border-radius:9px; padding:0 6px; font-weight:600; }
+  .integ-dica { font-size:.78rem; color:var(--muted); margin-bottom:8px; line-height:1.5; }
+  .integ-dica code, .integ-tab code, .integ-chave code { background:#f3f4f6; border-radius:4px; padding:1px 5px; font-size:.75rem; word-break:break-all; }
+  .integ-checks { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.8rem; margin:4px 0 8px; }
+  .integ-checks label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+  .integ-checks input { width:auto; margin:0; }
+  .integ-checks small { color:var(--muted); }
+  .integ-acoes { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .integ-st { font-size:.8rem; color:var(--muted); }
+  .integ-tab { width:100%; border-collapse:collapse; font-size:.78rem; }
+  .integ-tab th { text-align:left; background:#f8fafc; padding:6px 8px; border-bottom:1px solid var(--border); }
+  .integ-tab td { padding:6px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .integ-tab td code { white-space:nowrap; }
+  .integ-sub { font-size:.72rem; color:var(--muted); }
+  .integ-chip { display:inline-block; background:#eef2fb; color:#001E7F; border-radius:10px; padding:0 7px; margin:1px 3px 1px 0; font-size:.72rem; }
+  .integ-vazio { font-size:.8rem; color:var(--muted); font-style:italic; padding:8px 0; }
+  .integ-venc { color:#b91c1c; font-weight:600; }
+  .btn-link.integ-rev { color:#b91c1c; }
+  .integ-rev-lista { font-size:.75rem; color:var(--muted); margin-top:8px; }
+  .integ-aviso, .integ-alerta { background:#fff7c2; border-left:4px solid #e0a800; border-radius:6px; padding:8px 12px; font-size:.8rem; margin-bottom:10px; }
+  .integ-chave { display:flex; gap:8px; align-items:center; margin:10px 0; }
+  .integ-chave code { flex:1; padding:8px; font-size:.85rem; }
+  .integ-campo { display:flex; flex-direction:column; gap:3px; font-size:.78rem; font-weight:600; margin-bottom:8px; }
+  .integ-campo input:not([type=checkbox]) { padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-weight:400; }
+  .integ-linha { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 </style>
 </head>
 <body>
@@ -808,7 +838,7 @@
     </div>
     <button class="btn btn-full" id="btn-login" onclick="fazerLogin()">Entrar</button>
     <div id="login-erro" class="erro-msg" style="display:none;"></div>
-    <div style="text-align:center;margin-top:14px;font-size:.8rem;"><a href="politica_de_privacidade.html" target="_blank" rel="noopener" style="color:#6b7280;">Política de Privacidade</a></div>
+    <div style="text-align:center;margin-top:14px;font-size:.8rem;"><a href="politica-de-privacidade.html" target="_blank" rel="noopener" style="color:#6b7280;">Política de Privacidade</a></div>
   </div>
 </div>
 
@@ -854,8 +884,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // ==================== CONFIGURAÇÃO ====================
-  const SUPABASE_URL = 'https://zwtkhllnyqgwyfybxucs.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3dGtobGxueXFnd3lmeWJ4dWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODY2NjQsImV4cCI6MjEwNTY2MjY2NH0.Scp9CsjsOI5gWvjxDjUBQzosDE5JRstKTQLTyWM5E_Y';
+  const SUPABASE_URL = 'COLE_AQUI_A_SUA_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'COLE_AQUI_A_SUA_ANON_KEY';
   const API_URL = `${SUPABASE_URL}/functions/v1/api`;
 
   const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -5359,6 +5389,11 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
       <h2 style="margin-bottom:16px;">Configurações</h2>
 
       <div class="config-secao">
+        <h3>🔌 Integrações e exportação</h3>
+        <div id="cfg-integracoes"></div>
+      </div>
+
+      <div class="config-secao">
         <h3>Tipos de Processo</h3>
         <div class="config-lista" id="cfg-lista-tipos">
           ${tipos.length ? tipos.map(t => `
@@ -5460,6 +5495,7 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
     `;
 
     carregarUsuariosAdmin();
+    carregarIntegracoesSite();
   }
 
   async function criarTipo() {
@@ -7177,6 +7213,258 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
 
   // ao sair do cadastro, tira o #cadastro do endereço
   function sairRotaCadSite() { if (/^#cadastro/.test(location.hash)) history.pushState(null, '', location.pathname + location.search); document.title = 'SEI Monitor'; }
+
+  // ==================== INTEGRAÇÕES (API de leitura) E EXPORTAÇÃO EM EXCEL ====================
+  // Só administradores (a tela de Configurações já é só deles, e a API confirma de novo).
+  const INTEG = { dados: null, recursosExp: null };
+  const escI = (t) => escHtmlSite(t == null ? '' : t);
+  const dataHoraI = (v) => (v ? new Date(v).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+
+  async function carregarIntegracoesSite() {
+    const el = document.getElementById('cfg-integracoes');
+    if (!el) return;
+    el.innerHTML = '<div class="text-muted"><span class="spinner"></span> Carregando integrações…</div>';
+    const [ri, re] = await Promise.all([api('integracoes/listar'), api('exportar/recursos')]);
+    if (!ri.ok) { el.innerHTML = `<div class="integ-aviso">${escI(ri.erro || 'Não consegui carregar as integrações.')}</div>`; return; }
+    INTEG.dados = ri; INTEG.recursosExp = (re.ok && re.recursos) || [];
+    renderIntegracoesSite();
+  }
+
+  function renderIntegracoesSite() {
+    const el = document.getElementById('cfg-integracoes'), d = INTEG.dados;
+    const ativos = d.clientes.filter((c) => c.ativo && !c.revogado_em), revogados = d.clientes.filter((c) => !c.ativo || c.revogado_em);
+    const nomeRec = (r) => (d.recursos.find((x) => x.recurso === r) || {}).nome || r;
+    const vencida = (c) => c.expira_em && c.expira_em < new Date().toISOString().slice(0, 10);
+    el.innerHTML = `
+      <div class="integ-grade">
+        <div>
+          <h4>⬇ Exportar a base em Excel</h4>
+          <div class="integ-dica">Gera um arquivo .xlsx com os dados atuais, uma aba por conjunto. Registrado no histórico de ações.</div>
+          <div class="integ-checks">${INTEG.recursosExp.map((r) => `<label title="${escI(r.descricao)}"><input type="checkbox" data-exp="${escI(r.recurso)}" ${r.so_exportacao ? '' : 'checked'}> ${escI(r.nome)}${r.so_exportacao ? ' <small>(interno)</small>' : ''}</label>`).join('')}</div>
+          <div class="integ-acoes"><button class="btn" id="integ-exportar">⬇ Exportar Excel</button><span class="integ-st" id="integ-exp-st"></span></div>
+        </div>
+        <div>
+          <h4>🔌 API de leitura para outros sistemas</h4>
+          <div class="integ-dica">Cada sistema recebe a própria chave e só lê os conjuntos marcados para ele. A API não altera nada no SEI Monitor.
+            Endereço: <code>${escI(d.endereco)}</code> <button class="btn-link" onclick="navigator.clipboard.writeText('${escI(d.endereco)}'); this.textContent='copiado ✓'">copiar</button>
+            · <button class="btn-link" onclick="abrirDocApiSite()">📄 ver documentação para o outro sistema</button></div>
+          <div class="integ-acoes"><button class="btn" onclick="novaChaveApiSite()">+ Nova chave de acesso</button></div>
+        </div>
+      </div>
+      <h4 style="margin-top:14px;">Sistemas com acesso ${ativos.length ? `<small>${ativos.length}</small>` : ''}</h4>
+      ${ativos.length ? `<table class="integ-tab"><thead><tr><th>Sistema</th><th>Chave</th><th>Pode ler</th><th>Uso (30 dias)</th><th>Último uso</th><th>Validade</th><th></th></tr></thead><tbody>
+        ${ativos.map((c) => `<tr><td><b>${escI(c.nome)}</b>${c.descricao ? `<div class="integ-sub">${escI(c.descricao)}</div>` : ''}</td>
+          <td><code>${escI(c.chave_prefixo)}…</code></td>
+          <td>${c.escopos.map((e) => `<span class="integ-chip">${escI(nomeRec(e))}</span>`).join('')}</td>
+          <td>${c.chamadas_30d} chamada(s)<div class="integ-sub">limite ${c.limite_por_minuto}/min</div></td>
+          <td>${dataHoraI(c.ultimo_uso)}</td>
+          <td>${c.expira_em ? `<span class="${vencida(c) ? 'integ-venc' : ''}">${c.expira_em.split('-').reverse().join('/')}${vencida(c) ? ' (vencida)' : ''}</span>` : 'sem validade'}</td>
+          <td style="white-space:nowrap"><button class="btn-link" onclick="editarChaveApiSite('${c.id}')">✎ editar</button> <button class="btn-link" onclick="logChaveApiSite('${c.id}')">histórico</button> <button class="btn-link integ-rev" onclick="revogarChaveApiSite('${c.id}')">revogar</button></td></tr>`).join('')}
+      </tbody></table>` : '<div class="integ-vazio">Nenhum sistema com acesso ainda. Quando o novo sistema existir, crie uma chave para ele aqui.</div>'}
+      ${revogados.length ? `<details class="integ-rev-lista"><summary>${revogados.length} chave(s) revogada(s)</summary>${revogados.map((c) => `<div>${escI(c.nome)} <code>${escI(c.chave_prefixo)}…</code> — revogada em ${dataHoraI(c.revogado_em)}</div>`).join('')}</details>` : ''}`;
+    el.querySelector('#integ-exportar').onclick = exportarExcelSite;
+  }
+
+  // ---------- chaves ----------
+  function formChaveApiSite(c) {
+    const d = INTEG.dados;
+    return `<label class="integ-campo">Nome do sistema<input data-ik="nome" maxlength="120" value="${escI(c ? c.nome : '')}" placeholder="ex.: Sistema da GGCCG"></label>
+      <label class="integ-campo">Para que vai usar (opcional)<input data-ik="descricao" maxlength="500" value="${escI(c ? c.descricao || '' : '')}" placeholder="ex.: painel de custos lê unidades e contratos todo dia"></label>
+      <div class="integ-campo">Pode ler<div class="integ-checks">${d.recursos.map((r) => `<label title="${escI(r.descricao)}"><input type="checkbox" data-ik-esc="${escI(r.recurso)}" ${c ? (c.escopos.includes(r.recurso) ? 'checked' : '') : ''}> ${escI(r.nome)}</label>`).join('')}</div></div>
+      <div class="integ-linha"><label class="integ-campo">Validade (opcional)<input type="date" data-ik="expira_em" value="${escI(c && c.expira_em ? c.expira_em : '')}"></label>
+      <label class="integ-campo">Limite de chamadas por minuto<input type="number" min="1" max="600" data-ik="limite" value="${c ? c.limite_por_minuto : 60}"></label></div>
+      <div class="integ-st" data-ik="st"></div>`;
+  }
+  const lerFormChaveApi = (m) => ({
+    nome: m.querySelector('[data-ik="nome"]').value.trim(), descricao: m.querySelector('[data-ik="descricao"]').value.trim(),
+    escopos: [...m.querySelectorAll('[data-ik-esc]:checked')].map((x) => x.dataset.ikEsc),
+    expira_em: m.querySelector('[data-ik="expira_em"]').value || null, limite_por_minuto: m.querySelector('[data-ik="limite"]').value,
+  });
+  function novaChaveApiSite() {
+    const modal = abrirModalRelExt(`<h3>🔌 Nova chave de acesso</h3>${formChaveApiSite(null)}
+      <div class="sm-modal-actions modal-actions"><button class="btn btn-secondary" data-ik="fechar">Cancelar</button><button class="btn" data-ik="criar">Criar chave</button></div>`);
+    modal.querySelector('[data-ik="fechar"]').onclick = () => fecharModalRelExt();
+    modal.querySelector('[data-ik="criar"]').onclick = async () => {
+      const v = lerFormChaveApi(modal), st = modal.querySelector('[data-ik="st"]');
+      if (!v.nome) { st.textContent = 'Informe o nome do sistema.'; return; }
+      if (!v.escopos.length) { st.textContent = 'Marque pelo menos um conjunto de dados.'; return; }
+      st.textContent = 'Criando…';
+      const r = await api('integracoes/criar', v);
+      if (!r.ok) { st.textContent = '⚠ ' + (r.erro || 'Não consegui criar.'); return; }
+      modal.innerHTML = `<h3>🔑 Chave criada para ${escI(r.cliente.nome)}</h3>
+        <div class="integ-alerta"><b>Copie agora:</b> por segurança a chave não fica guardada e não aparece de novo. Se perder, revogue e crie outra.</div>
+        <div class="integ-chave"><code id="integ-chave-txt">${escI(r.chave)}</code><button class="btn" id="integ-copiar">Copiar chave</button></div>
+        <div class="integ-dica">Entregue ao responsável pelo sistema junto com o endereço <code>${escI(r.endereco)}</code> e a documentação. A chave vai no cabeçalho <code>x-api-key</code> de cada chamada.
+          Nunca coloque a chave em página pública, planilha compartilhada ou e-mail aberto.</div>
+        <div class="sm-modal-actions modal-actions"><button class="btn btn-secondary" id="integ-testar">Testar agora</button><button class="btn" data-ik="ok">Pronto, copiei</button></div><div class="integ-st" id="integ-teste-st"></div>`;
+      modal.querySelector('#integ-copiar').onclick = (e) => { navigator.clipboard.writeText(r.chave); e.target.textContent = 'Copiada ✓'; };
+      modal.querySelector('#integ-testar').onclick = async () => {
+        const st2 = modal.querySelector('#integ-teste-st'); st2.textContent = 'Testando…';
+        try {
+          const resp = await fetch(r.endereco, { headers: { 'x-api-key': r.chave } });
+          const j = await resp.json();
+          st2.innerHTML = j.ok ? `✓ Funcionando: a chave lê ${j.recursos.map((x) => escI(x.nome)).join(', ')}.` : '⚠ ' + escI(j.erro || resp.status);
+        } catch (e) { st2.textContent = '⚠ A função "leitura" não respondeu. Confira se ela foi publicada no Supabase com "Verify JWT" desligado.'; }
+      };
+      modal.querySelector('[data-ik="ok"]').onclick = () => { fecharModalRelExt(); carregarIntegracoesSite(); };
+    };
+  }
+  function editarChaveApiSite(id) {
+    const c = INTEG.dados.clientes.find((x) => x.id === id);
+    const modal = abrirModalRelExt(`<h3>✎ ${escI(c.nome)}</h3><div class="integ-dica">A chave continua a mesma; muda só o que ela pode ler e os limites.</div>${formChaveApiSite(c)}
+      <div class="sm-modal-actions modal-actions"><button class="btn btn-secondary" data-ik="fechar">Cancelar</button><button class="btn" data-ik="salvar">Salvar</button></div>`);
+    modal.querySelector('[data-ik="fechar"]').onclick = () => fecharModalRelExt();
+    modal.querySelector('[data-ik="salvar"]').onclick = async () => {
+      const v = lerFormChaveApi(modal), st = modal.querySelector('[data-ik="st"]');
+      if (!v.nome || !v.escopos.length) { st.textContent = 'Informe o nome e marque pelo menos um conjunto.'; return; }
+      const r = await api('integracoes/atualizar', { id, ...v });
+      if (!r.ok) { st.textContent = '⚠ ' + r.erro; return; }
+      fecharModalRelExt(); carregarIntegracoesSite();
+    };
+  }
+  async function revogarChaveApiSite(id) {
+    const c = INTEG.dados.clientes.find((x) => x.id === id);
+    if (!confirm(`Revogar a chave de "${c.nome}"? O sistema perde o acesso na hora e isso não pode ser desfeito (dá para criar outra chave depois).`)) return;
+    const r = await api('integracoes/revogar', { id });
+    if (!r.ok) { alert(r.erro); return; }
+    carregarIntegracoesSite();
+  }
+  async function logChaveApiSite(id) {
+    const c = INTEG.dados.clientes.find((x) => x.id === id);
+    const modal = abrirModalRelExt(`<h3>Histórico de acessos — ${escI(c.nome)}</h3><div class="text-muted"><span class="spinner"></span> Carregando…</div>`);
+    const r = await api('integracoes/log', { id });
+    const st = { 200: 'ok', 401: 'chave inválida', 403: 'sem permissão', 404: 'não existe', 429: 'limite', 500: 'erro' };
+    modal.innerHTML = `<h3>Histórico de acessos — ${escI(c.nome)}</h3><div class="integ-dica">Últimas 100 chamadas.</div>
+      ${r.ok && r.log.length ? `<div style="max-height:55vh;overflow:auto"><table class="integ-tab"><thead><tr><th>Quando</th><th>Leu</th><th>Linhas</th><th>Resultado</th><th>Filtros</th></tr></thead><tbody>
+        ${r.log.map((x) => `<tr><td>${dataHoraI(x.em)}</td><td>${escI(x.recurso || 'índice')}</td><td>${x.linhas ?? '—'}</td><td>${escI(st[x.status] || x.status)}</td><td class="integ-sub">${escI(Object.entries(x.parametros || {}).map(([k, v]) => k + '=' + v).join(' · '))}</td></tr>`).join('')}
+      </tbody></table></div>` : '<div class="integ-vazio">Nenhum acesso registrado ainda.</div>'}
+      <div class="sm-modal-actions modal-actions"><button class="btn" onclick="fecharModalRelExt()">Fechar</button></div>`;
+  }
+
+  // ---------- documentação para o outro sistema ----------
+  function abrirDocApiSite() {
+    const d = INTEG.dados, ex = d.endereco;
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>API de leitura — SEI Monitor</title>
+      <style>body{font-family:'Segoe UI',Arial,sans-serif;max-width:860px;margin:30px auto;padding:0 20px;color:#1f2937;line-height:1.55}h1{color:#001E7F}h2{color:#001E7F;margin-top:28px;border-bottom:2px solid #FEED1B;padding-bottom:3px}code,pre{background:#f3f4f6;border-radius:4px}code{padding:1px 5px}pre{padding:12px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f8fafc}</style></head><body>
+      <h1>API de leitura — SEI Monitor</h1>
+      <p>Somente leitura. Dados dos contratos de gestão das unidades de saúde da SES-PE (DGMCG/SECI). Gerado em ${new Date().toLocaleDateString('pt-BR')}.</p>
+      <h2>Acesso</h2>
+      <p>Endereço base: <code>${escI(ex)}</code></p>
+      <p>Toda chamada leva a chave do sistema no cabeçalho <code>x-api-key</code> (ou <code>Authorization: Bearer &lt;chave&gt;</code>). A chave é pessoal do sistema: não a publique nem a coloque no navegador de usuários finais — chame a API pelo servidor do seu sistema.</p>
+      <pre>curl -H "x-api-key: SUA_CHAVE" "${escI(ex)}"</pre>
+      <p>A chamada acima (sem recurso) devolve a lista do que a sua chave pode ler.</p>
+      <h2>Ler um recurso</h2>
+      <pre>GET ${escI(ex)}/unidades?limite=500&amp;pagina=1</pre>
+      <table><tr><th>Parâmetro</th><th>Uso</th></tr>
+        <tr><td><code>limite</code></td><td>Linhas por página, de 1 a 1000 (padrão 500).</td></tr>
+        <tr><td><code>pagina</code></td><td>Página, a partir de 1. A resposta traz <code>proxima_pagina</code> (endereço pronto) enquanto houver mais.</td></tr>
+        <tr><td><code>atualizado_desde</code></td><td>Só o que mudou desde a data/hora (ISO). Use para sincronizar: guarde o <code>gerado_em</code> da última leitura e peça a partir dele.</td></tr>
+        <tr><td><code>coluna=valor</code></td><td>Filtro exato, só nas colunas listadas abaixo para cada recurso.</td></tr></table>
+      <p>Resposta:</p>
+      <pre>{ "ok": true, "recurso": "unidades", "gerado_em": "2026-12-21T15:00:00Z", "pagina": 1, "limite": 500, "total": 57,
+  "proxima_pagina": null, "dados": [ { ... }, ... ] }</pre>
+      <p>Erros vêm com <code>"ok": false</code> e a mensagem em <code>"erro"</code>: 401 chave inválida, 403 sem permissão ou chave revogada/vencida, 404 recurso inexistente, 429 limite de chamadas por minuto, 500 erro interno.</p>
+      <h2>Recursos</h2>
+      <table><tr><th>Recurso</th><th>Conteúdo</th><th>Filtros</th></tr>
+        ${d.recursos.map((r) => `<tr><td><code>${escI(r.recurso)}</code><br>${escI(r.nome)}</td><td>${escI(r.descricao)}</td><td>${(r.filtros || []).map((f) => `<code>${escI(f)}</code>`).join(' ') || '—'}</td></tr>`).join('')}</table>
+      <p>Datas no formato ISO (AAAA-MM-DD); valores em reais como número decimal; <code>id</code> é o identificador fixo de cada registro, use-o para atualizar sua cópia.</p>
+      <h2>Exemplo (JavaScript, no servidor)</h2>
+      <pre>async function lerTudo(recurso) {
+  let url = "${escI(ex)}/" + recurso + "?limite=1000";
+  const linhas = [];
+  while (url) {
+    const r = await fetch(url, { headers: { "x-api-key": process.env.SEI_MONITOR_CHAVE } });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro);
+    linhas.push(...j.dados);
+    url = j.proxima_pagina;
+  }
+  return linhas;
+}</pre>
+      <h2>Exemplo (Google Apps Script)</h2>
+      <pre>function lerUnidades() {
+  const chave = PropertiesService.getScriptProperties().getProperty("SEI_MONITOR_CHAVE");
+  const r = UrlFetchApp.fetch("${escI(ex)}/unidades?limite=1000", { headers: { "x-api-key": chave } });
+  return JSON.parse(r.getContentText()).dados;
+}</pre>
+      </body></html>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    a.download = 'api-leitura-sei-monitor.html'; a.click();
+  }
+
+  // ---------- exportação em Excel ----------
+  function carregarSheetJsSite() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    return new Promise((ok, falha) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      s.onload = () => ok(window.XLSX); s.onerror = () => falha(new Error('Não consegui carregar o gerador de Excel (internet ou bloqueio de rede).'));
+      document.head.appendChild(s);
+    });
+  }
+  // nomes de coluna legíveis: unidade_sigla → Unidade sigla
+  const ACENTOS_COL_I = { codigo: 'código', razao: 'razão', numero: 'número', situacao: 'situação', regiao: 'região', regioes: 'regiões', municipio: 'município',
+    endereco: 'endereço', macrorregiao: 'macrorregião', descricao: 'descrição', inicio: 'início', inauguracao: 'inauguração', gestao: 'gestão',
+    especializacao: 'especialização', area: 'área', publico: 'público', classificacao: 'classificação', acreditacao: 'acreditação', prontuario: 'prontuário',
+    eletronico: 'eletrônico', posicao: 'posição', publicacao: 'publicação', dotacao: 'dotação', comissao: 'comissão', previsao: 'previsão', vigencia: 'vigência',
+    titulo: 'título', concluida: 'concluída', concluidas: 'concluídas', conclusao: 'conclusão', obrigatoria: 'obrigatória', importancia: 'importância',
+    padrao: 'padrão', uteis: 'úteis', tecnico: 'técnico', servicos: 'serviços', acao: 'ação', historico: 'histórico', qualificacao: 'qualificação',
+    atencao: 'atenção', anotacao: 'anotação', visibilidade: 'visibilidade', complexidade: 'complexidade', ultimo: 'último', diretor: 'diretor(a)',
+    cnpj: 'CNPJ', cnes: 'CNES', sei: 'SEI', oss: 'OSS', doe: 'DOE', id: 'ID', uf: 'UF', cep: 'CEP', pct: '(%)', ia: 'IA', sadt: 'SADT' };
+  const rotuloColunaI = (k) => { const t = k.split('_').map((p) => ACENTOS_COL_I[p] || p).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+  function valorCelulaI(v) {
+    if (v == null) return '';
+    if (typeof v === 'object') return Array.isArray(v) ? v.join('; ') : Object.entries(v).map(([a, b]) => `${a.replace(/_/g, ' ')}: ${typeof b === 'object' ? JSON.stringify(b) : b}`).join('; ');
+    if (typeof v === 'boolean') return v ? 'Sim' : 'Não';
+    if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) { const [a, m, d] = v.split('-').map(Number); return new Date(a, m - 1, d); }
+    if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)) { const d = new Date(v); return isNaN(d) ? v : d; }
+    if (typeof v === 'string' && v.length > 32000) return v.slice(0, 32000) + ' […]';  // limite de uma célula do Excel
+    return v;
+  }
+  async function exportarExcelSite() {
+    const st = document.getElementById('integ-exp-st'), btn = document.getElementById('integ-exportar');
+    const escolhidos = [...document.querySelectorAll('[data-exp]:checked')].map((x) => x.dataset.exp);
+    if (!escolhidos.length) { st.textContent = 'Marque pelo menos um conjunto.'; return; }
+    btn.disabled = true;
+    try {
+      st.textContent = 'Preparando…';
+      const XLSX = await carregarSheetJsSite();
+      const wb = XLSX.utils.book_new();
+      let totalLinhas = 0;
+      const resumo = [];
+      for (const rec of escolhidos) {
+        const info = INTEG.recursosExp.find((x) => x.recurso === rec) || { nome: rec };
+        const linhas = [];
+        for (let pagina = 1; pagina < 500; pagina++) {
+          st.textContent = `Lendo ${info.nome}… ${linhas.length} linha(s)`;
+          const r = await api('exportar/dados', { recurso: rec, pagina });
+          if (!r.ok) throw new Error(`${info.nome}: ${r.erro}`);
+          linhas.push(...r.dados);
+          if (!r.tem_mais) break;
+        }
+        totalLinhas += linhas.length;
+        resumo.push([info.nome, linhas.length, info.descricao || '']);
+        const colunas = linhas.length ? Object.keys(linhas[0]) : ['(sem dados)'];
+        const aoa = [colunas.map(rotuloColunaI), ...linhas.map((l) => colunas.map((c) => valorCelulaI(l[c])))];
+        const ws = XLSX.utils.aoa_to_sheet(aoa, { cellDates: true, dateNF: 'dd/mm/yyyy' });
+        ws['!cols'] = colunas.map((c, i) => ({ wch: Math.min(60, Math.max(rotuloColunaI(c).length + 2, ...aoa.slice(1, 200).map((l) => String(l[i] instanceof Date ? '00/00/0000 00:00' : (l[i] ?? '')).length + 1))) }));
+        if (linhas.length) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: linhas.length, c: colunas.length - 1 } }) };
+        XLSX.utils.book_append_sheet(wb, ws, info.nome.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31));
+      }
+      const agora = new Date();
+      const capa = XLSX.utils.aoa_to_sheet([['SEI Monitor — exportação da base'], [`Gerado em ${agora.toLocaleString('pt-BR')}`], [], ['Conjunto', 'Linhas', 'Conteúdo'], ...resumo]);
+      capa['!cols'] = [{ wch: 28 }, { wch: 10 }, { wch: 90 }];
+      XLSX.utils.book_append_sheet(wb, capa, 'Sobre');
+      wb.SheetNames.unshift(wb.SheetNames.pop()); // "Sobre" como primeira aba
+      const pad = (n) => String(n).padStart(2, '0');
+      XLSX.writeFile(wb, `sei-monitor_base_${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}_${pad(agora.getHours())}h${pad(agora.getMinutes())}.xlsx`, { compression: true });
+      api('exportar/registrar', { recursos: escolhidos, linhas: totalLinhas });
+      st.textContent = `✓ Exportado: ${totalLinhas} linha(s) em ${escolhidos.length} aba(s).`;
+    } catch (e) {
+      st.textContent = '⚠ ' + e.message;
+    } finally { btn.disabled = false; }
+  }
 </script>
 </body>
 </html>
