@@ -884,8 +884,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // ==================== CONFIGURAÇÃO ====================
-  const SUPABASE_URL = 'COLE_AQUI_A_SUA_PROJECT_URL';
-  const SUPABASE_ANON_KEY = 'COLE_AQUI_A_SUA_ANON_KEY';
+  const SUPABASE_URL = 'https://zwtkhllnyqgwyfybxucs.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp3dGtobGxueXFnd3lmeWJ4dWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODY2NjQsImV4cCI6MjEwNTY2MjY2NH0.Scp9CsjsOI5gWvjxDjUBQzosDE5JRstKTQLTyWM5E_Y';
   const API_URL = `${SUPABASE_URL}/functions/v1/api`;
 
   const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -7356,7 +7356,7 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
       <h2>Ler um recurso</h2>
       <pre>GET ${escI(ex)}/unidades?limite=500&amp;pagina=1</pre>
       <table><tr><th>Parâmetro</th><th>Uso</th></tr>
-        <tr><td><code>limite</code></td><td>Linhas por página, de 1 a 1000 (padrão 500).</td></tr>
+        <tr><td><code>limite</code></td><td>Linhas por página, até o máximo do recurso (coluna "Máx./página" abaixo; padrão 500 ou o máximo, o que for menor).</td></tr>
         <tr><td><code>pagina</code></td><td>Página, a partir de 1. A resposta traz <code>proxima_pagina</code> (endereço pronto) enquanto houver mais.</td></tr>
         <tr><td><code>atualizado_desde</code></td><td>Só o que mudou desde a data/hora (ISO). Use para sincronizar: guarde o <code>gerado_em</code> da última leitura e peça a partir dele.</td></tr>
         <tr><td><code>coluna=valor</code></td><td>Filtro exato, só nas colunas listadas abaixo para cada recurso.</td></tr></table>
@@ -7365,8 +7365,8 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
   "proxima_pagina": null, "dados": [ { ... }, ... ] }</pre>
       <p>Erros vêm com <code>"ok": false</code> e a mensagem em <code>"erro"</code>: 401 chave inválida, 403 sem permissão ou chave revogada/vencida, 404 recurso inexistente, 429 limite de chamadas por minuto, 500 erro interno.</p>
       <h2>Recursos</h2>
-      <table><tr><th>Recurso</th><th>Conteúdo</th><th>Filtros</th></tr>
-        ${d.recursos.map((r) => `<tr><td><code>${escI(r.recurso)}</code><br>${escI(r.nome)}</td><td>${escI(r.descricao)}</td><td>${(r.filtros || []).map((f) => `<code>${escI(f)}</code>`).join(' ') || '—'}</td></tr>`).join('')}</table>
+      <table><tr><th>Recurso</th><th>Conteúdo</th><th>Filtros</th><th>Máx./página</th></tr>
+        ${d.recursos.map((r) => `<tr><td><code>${escI(r.recurso)}</code><br>${escI(r.nome)}</td><td>${escI(r.descricao)}</td><td>${(r.filtros || []).map((f) => `<code>${escI(f)}</code>`).join(' ') || '—'}</td><td>${r.limite_maximo || 1000}</td></tr>`).join('')}</table>
       <p>Datas no formato ISO (AAAA-MM-DD); valores em reais como número decimal; <code>id</code> é o identificador fixo de cada registro, use-o para atualizar sua cópia.</p>
       <h2>Exemplo (JavaScript, no servidor)</h2>
       <pre>async function lerTudo(recurso) {
@@ -7410,7 +7410,7 @@ O que as fontes não permitem determinar e que eu devo conferir no processo.`;
     eletronico: 'eletrônico', posicao: 'posição', publicacao: 'publicação', dotacao: 'dotação', comissao: 'comissão', previsao: 'previsão', vigencia: 'vigência',
     titulo: 'título', concluida: 'concluída', concluidas: 'concluídas', conclusao: 'conclusão', obrigatoria: 'obrigatória', importancia: 'importância',
     padrao: 'padrão', uteis: 'úteis', tecnico: 'técnico', servicos: 'serviços', acao: 'ação', historico: 'histórico', qualificacao: 'qualificação',
-    atencao: 'atenção', anotacao: 'anotação', visibilidade: 'visibilidade', complexidade: 'complexidade', ultimo: 'último', diretor: 'diretor(a)',
+    atencao: 'atenção', anotacao: 'anotação', arvore: 'árvore', verificacao: 'verificação', analise: 'análise', visibilidade: 'visibilidade', complexidade: 'complexidade', ultimo: 'último', diretor: 'diretor(a)',
     cnpj: 'CNPJ', cnes: 'CNES', sei: 'SEI', oss: 'OSS', doe: 'DOE', id: 'ID', uf: 'UF', cep: 'CEP', pct: '(%)', ia: 'IA', sadt: 'SADT' };
   const rotuloColunaI = (k) => { const t = k.split('_').map((p) => ACENTOS_COL_I[p] || p).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
   function valorCelulaI(v) {
